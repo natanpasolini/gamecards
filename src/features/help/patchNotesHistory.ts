@@ -5,21 +5,25 @@ export type PatchChange = {
 }
 
 export const currentRelease: {
+  id: string
+  group: 'RELEASE' | 'BETA'
   version: string
   summary: string
   changes: PatchChange[]
 } = {
+  id: '200',
+  group: 'RELEASE',
   version: '2.0.0',
   summary:
     'O Gamecards foi reescrito em React e TypeScript, mantendo o visual da biblioteca e a compatibilidade com os backups anteriores.',
   changes: [
     {
       type: 'UPDATE',
-      label: 'Jogos e presets',
-      text: 'No mesmo endereço e perfil do navegador, a nova versão lê os dados que já estavam salvos.',
+      label: 'Interface',
+      text: 'Diversas interfaces tiveram melhoria visual.',
     },
     {
-      type: 'FEATURE',
+      type: 'UPDATE',
       label: 'Importação com confirmação',
       text: 'Veja quantos registros serão substituídos e exporte seus dados atuais antes de confirmar.',
     },
@@ -30,8 +34,13 @@ export const currentRelease: {
     },
     {
       type: 'FEATURE',
-      label: 'Virar cards por teclado',
-      text: 'Vire o card em foco com Enter ou Espaço.',
+      label: 'Menu de Presets',
+      text: 'Novo menu de presets nas configurações, com troca de nome e criação de presets.',
+    },
+    {
+      type: 'BUGFIX',
+      label: 'Steam API',
+      text: 'Consertado os erros de conexão ao pesquisar imagem usando a API da steam.',
     },
   ],
 }
@@ -40,10 +49,12 @@ type Patch = {
   id: string
   group: 'RELEASE' | 'BETA'
   version: string
+  summary?: string
   changes: PatchChange[]
 }
 
 export const patchNotes: Patch[] = [
+
   {
     id: '100',
     group: 'RELEASE',

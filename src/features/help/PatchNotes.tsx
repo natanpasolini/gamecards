@@ -81,6 +81,7 @@ export function PatchNotes({
                 <h3 className="font-silkscreen">
                   {patch.group} {patch.version}
                 </h3>
+                {patch.summary && <p>{patch.summary}</p>}
                 <PatchChanges changes={patch.changes} />
               </article>
             ))}
