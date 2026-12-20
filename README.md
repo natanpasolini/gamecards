@@ -1,10 +1,15 @@
 # 🎮 Gamecards
 
+
 Gamecards é uma biblioteca pessoal de jogos. Crie cards para registrar suas notas, horas jogadas e conquistas, com capas, cores e descrições personalizadas.
+<div align="center">
 
 ![Demonstração do criador de cards](./src/assets/gifs/card-creator.gif)
+![Project version](https://img.shields.io/badge/R-2.0.0-blue?style=for-the-badge) ![GitHub language count](https://img.shields.io/github/languages/count/natanpasolini/gamecards?style=for-the-badge)
 
-## O que você pode fazer
+</div>
+
+## Features
 
 - Criar, editar, excluir e virar cards para consultar a descrição.
 - Filtrar a biblioteca por ano e nota.
@@ -17,7 +22,7 @@ Gamecards é uma biblioteca pessoal de jogos. Crie cards para registrar suas not
 | --- | --- |
 | Interface | React e TypeScript |
 | Desenvolvimento e build | Vite |
-| Estilos | Tailwind CSS, daisyUI e CSS do projeto |
+| Estilos | Tailwind CSS, daisyUI e CSS |
 | Qualidade | Vitest, ESLint e Prettier |
 | Publicação | GitHub Pages com workflow manual no GitHub Actions |
 
