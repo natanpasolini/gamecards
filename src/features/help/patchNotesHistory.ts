@@ -1,12 +1,46 @@
+export type PatchChange = {
+  type: 'FEATURE' | 'UPDATE' | 'BUGFIX'
+  label?: string
+  text: string
+}
+
+export const currentRelease: {
+  version: string
+  summary: string
+  changes: PatchChange[]
+} = {
+  version: '2.0.0',
+  summary:
+    'O Gamecards foi reescrito em React e TypeScript, mantendo o visual da biblioteca e a compatibilidade com os backups anteriores.',
+  changes: [
+    {
+      type: 'UPDATE',
+      label: 'Jogos e presets',
+      text: 'No mesmo endereço e perfil do navegador, a nova versão lê os dados que já estavam salvos.',
+    },
+    {
+      type: 'FEATURE',
+      label: 'Importação com confirmação',
+      text: 'Veja quantos registros serão substituídos e exporte seus dados atuais antes de confirmar.',
+    },
+    {
+      type: 'FEATURE',
+      label: 'Recuperação de dados locais',
+      text: 'Se o Gamecards encontrar dados inválidos, você pode baixar o conteúdo original e restaurar a parte afetada.',
+    },
+    {
+      type: 'FEATURE',
+      label: 'Virar cards por teclado',
+      text: 'Vire o card em foco com Enter ou Espaço.',
+    },
+  ],
+}
+
 type Patch = {
   id: string
   group: 'RELEASE' | 'BETA'
   version: string
-  changes: {
-    type: 'FEATURE' | 'UPDATE' | 'BUGFIX'
-    label?: string
-    text: string
-  }[]
+  changes: PatchChange[]
 }
 
 export const patchNotes: Patch[] = [

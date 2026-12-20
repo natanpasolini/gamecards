@@ -11,18 +11,14 @@ import {
 import type { GameBackup, PresetBackup } from '../../library/types/legacy'
 import type { LibraryGame } from '../../library/types/library'
 import { pageSizes, type PageSize } from '../pageSize'
-import { BackupActions, controlsClass } from './BackupActions'
+import { BackupActions } from './BackupActions'
 import { PresetManager } from './PresetManager'
-
-const rowClass =
-  'flex flex-col border md:border-0 border-neutral-700 md:flex-row items-center justify-start rounded-md md:rounded-full transition duration-300 hover:bg-neutral-700 cursor-pointer p-2 md:pl-4 gap-2 md:gap-4'
-const pageButtonClass =
-  'flex justify-center px-1 bg-neutral-700 border border-neutral-600 outline-none cursor-pointer hover:bg-neutral-600 active:bg-neutral-800'
+import './settingsPanel.css'
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-1 p-2" data-section={title}>
-      <h1 className="font-silkscreen text-lg">{title}</h1>
+    <div className="settings-section" data-section={title}>
+      <h2 className="font-silkscreen">{title}</h2>
       {children}
     </div>
   )
@@ -39,16 +35,16 @@ function Row({
   id: string
   icon: string
   title: string
-  description: string
+  description?: string
   children?: ReactNode
   action?: () => void
 }) {
   const descriptionBlock = (
     <>
-      <i className={'hn text-white text-[24px] ' + icon} />
-      <div className="flex flex-col items-center md:items-start md:min-w-[50%]">
-        <h1 className="font-silkscreen">{title}</h1>
-        <p className="font-pixelify-sans text-sm">{description}</p>
+      <i aria-hidden="true" className={'hn settings-icon ' + icon} />
+      <div className="settings-row-text">
+        <h3 className="font-silkscreen">{title}</h3>
+        {description && <p className="font-pixelify-sans">{description}</p>}
       </div>
     </>
   )
@@ -57,14 +53,15 @@ function Row({
       <button
         id={id}
         type="button"
-        className={rowClass + ' text-left'}
+        className="settings-row settings-link"
         onClick={action}
       >
         {descriptionBlock}
+        <span aria-hidden="true" className="settings-chevron" />
       </button>
     )
   return (
-    <div id={id} className={rowClass}>
+    <div id={id} className="settings-row">
       {descriptionBlock}
       {children}
     </div>
@@ -143,7 +140,7 @@ export function SettingsPanel({
         id="modalConfigs"
         aria-labelledby="settings-heading"
       >
-        <div className="modal-box relative flex flex-col h-[400px] bg-neutral-800 border border-neutral-700">
+        <div className="modal-box relative flex flex-col settings-panel bg-neutral-800 border border-neutral-700">
           <button
             type="button"
             aria-label="Fechar configurações"
@@ -164,7 +161,7 @@ export function SettingsPanel({
               <Row
                 id="configDatabase"
                 icon="hn-data-science"
-                title="Database"
+                title="Biblioteca"
                 description="Dados da sua lista de jogos."
               >
                 <BackupActions
@@ -177,38 +174,24 @@ export function SettingsPanel({
               <Row
                 id="configPresets"
                 icon="hn-edit-solid"
-                title="PRESETS"
-                description="Seus presets de cores."
-              >
-                <BackupActions
-                  kind="presets"
-                  download={() => downloadBackup('presets', presets)}
-                  upload={(file) => void upload('presets', file)}
-                  importing={importing}
-                  manage={() => manager.current?.showModal()}
-                />
-              </Row>
+                title="Presets"
+                description="Veja e gerencie suas cores salvas."
+                action={() => manager.current?.showModal()}
+              />
             </Section>
             <Section title="OUTROS">
               <Row
                 id="configCardsPerPage"
                 icon="hn-media"
                 title="Cards por página"
-                description="Selecione os cards por página:"
               >
-                <div className={controlsClass}>
-                  {pageSizes.map((size, index) => (
+                <div className="settings-controls font-silkscreen">
+                  {pageSizes.map((size) => (
                     <button
                       type="button"
                       key={size}
                       data-cardsperpage={size}
                       aria-pressed={size === pageSize}
-                      className={
-                        pageButtonClass +
-                        (index === 0 ? ' rounded-l' : '') +
-                        (index === pageSizes.length - 1 ? ' rounded-r' : '') +
-                        (size === pageSize ? ' bg-neutral-800' : '')
-                      }
                       onClick={() => changePageSize(size)}
                     >
                       {String(size).padStart(2, '0')}
@@ -220,7 +203,7 @@ export function SettingsPanel({
                 id="configPatchNotes"
                 icon="hn-refresh-solid"
                 title="Patch Notes"
-                description="Clique para ver as últimas atualizações"
+                description="Veja as últimas atualizações."
                 action={() => patches.current?.showModal()}
               />
             </Section>
@@ -259,15 +242,14 @@ export function SettingsPanel({
         </div>
       </dialog>
       <PatchNotes dialog={patches} />
-      <PresetManager
-        dialog={manager}
-        presets={presets}
-        remove={(name) => {
-          const remaining = { ...presets }
-          delete remaining[name]
-          savePresets(remaining)
-        }}
-      />
+      <PresetManager dialog={manager} presets={presets} save={savePresets}>
+        <BackupActions
+          kind="presets"
+          download={() => downloadBackup('presets', presets)}
+          upload={(file) => void upload('presets', file)}
+          importing={importing}
+        />
+      </PresetManager>
       <dialog
         ref={error}
         id="modalErroUpload"

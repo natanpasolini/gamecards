@@ -1,5 +1,36 @@
 import type { RefObject } from 'react'
-import { patchNotes } from './patchNotesHistory'
+import {
+  currentRelease,
+  patchNotes,
+  type PatchChange,
+} from './patchNotesHistory'
+
+import './patchNotes.css'
+
+function PatchChanges({ changes }: { changes: PatchChange[] }) {
+  return (
+    <ul className="patch-notes-changes">
+      {changes.map((change) => (
+        <li key={change.text}>
+          <span
+            className="patch-notes-tag font-silkscreen"
+            data-type={change.type}
+          >
+            {change.type}
+          </span>
+          <div>
+            {change.label && (
+              <strong className="font-silkscreen">
+                {change.label.replace(/:$/, '')}
+              </strong>
+            )}
+            <p>{change.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  )
+}
 
 export function PatchNotes({
   dialog,
@@ -33,39 +64,27 @@ export function PatchNotes({
           className="flex flex-col gap-4 p-2 overflow-y-scroll flex-1 outline-none"
           id="patchNotesBlocks"
         >
-          {patchNotes.map((patch) => (
-            <article
-              key={patch.id}
-              className="bg-stone-900 border-l-2 gamecard-border-basic rounded p-2"
-            >
-              <div className="flex flex-col">
-                <h1 className="font-silkscreen">
-                  <b>{patch.group}</b> {patch.version}
-                </h1>
-                <span className="w-full h-[2px] rounded-full bg-stone-800" />
-              </div>
-              <div className="flex flex-col gap-4" id={'changes-' + patch.id}>
-                {patch.changes.map((change) => (
-                  <div
-                    key={change.text}
-                    className="flex flex-row items-start gap-2"
-                  >
-                    <div className="flex justify-center items-center border gamecard-border-basic gamecard-bg-basic shrink-0 font-silkscreen text-[12px] px-1">
-                      {change.type}
-                    </div>
-                    <p className="font-silkscreen text-sm flex-1">
-                      {change.label && (
-                        <>
-                          <b>{change.label}</b>{' '}
-                        </>
-                      )}
-                      {change.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </article>
-          ))}
+          <article
+            className="patch-notes-release"
+            aria-labelledby="current-release-heading"
+          >
+            <h2 id="current-release-heading" className="font-silkscreen">
+              Release {currentRelease.version}
+            </h2>
+            <p>{currentRelease.summary}</p>
+            <PatchChanges changes={currentRelease.changes} />
+          </article>
+          <details className="patch-notes-history">
+            <summary className="font-silkscreen">Histórico de versões</summary>
+            {patchNotes.map((patch) => (
+              <article key={patch.id} className="patch-notes-release">
+                <h3 className="font-silkscreen">
+                  {patch.group} {patch.version}
+                </h3>
+                <PatchChanges changes={patch.changes} />
+              </article>
+            ))}
+          </details>
         </div>
         <span className="w-full h-[2px] rounded-full bg-neutral-500"></span>
         <div className="flex justify-center items-center">
@@ -74,7 +93,7 @@ export function PatchNotes({
             className="btn gamecard-bg-basic gamecard-border-basic rounded-md p-2 font-silkscreen duration-200 cursor-pointer hover:bg-white hover:text-black hover:scale-105 active:scale-95"
             onClick={() =>
               window.open(
-                'https://github.com/natanpasolini/gamelist',
+                'https://github.com/natanpasolini/gamecards',
                 '_blank',
                 'noopener,noreferrer',
               )

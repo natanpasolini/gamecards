@@ -1,0 +1,250 @@
+:is(#modalConfigs, #modalMyPresets) .settings-panel {
+  max-height: 80dvh;
+}
+
+#modalConfigs .settings-section {
+  padding: 2px 0;
+}
+
+#modalConfigs .settings-row {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 5px;
+}
+
+#modalConfigs .settings-icon {
+  font-size: 1rem;
+}
+
+#modalConfigs .settings-row-text h3 {
+  font-size: 0.75rem;
+}
+
+#modalConfigs .settings-link {
+  text-align: left;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+#modalConfigs .settings-link:hover {
+  background: #ffffff09;
+}
+
+#modalConfigs .settings-link:focus-visible {
+  outline: 2px solid #b282d4;
+  outline-offset: -2px;
+}
+
+#modalConfigs .settings-chevron {
+  width: 8px;
+  height: 8px;
+  margin-inline: 4px;
+  border-right: 2px solid #ddd2e4;
+  border-top: 2px solid #ddd2e4;
+  transform: rotate(45deg);
+}
+
+#modalConfigs .settings-link:is(:hover, :focus-visible) .settings-chevron {
+  border-color: #e5c9ff;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 28px;
+  padding: 3px 5px;
+  border: 1px solid #525252;
+  background: #353535;
+  font-size: 0.625rem;
+  cursor: pointer;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls i {
+  font-size: 0.875rem;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls button:first-of-type {
+  border-radius: 4px 0 0 4px;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls button:last-of-type {
+  border-radius: 0 4px 4px 0;
+}
+
+:is(#modalConfigs, #modalMyPresets)
+  .settings-controls
+  button:not(:first-of-type) {
+  margin-left: -1px;
+}
+
+:is(#modalConfigs, #modalMyPresets)
+  .settings-controls
+  button:not(:disabled):hover {
+  background: #484448;
+}
+
+:is(#modalConfigs, #modalMyPresets)
+  .settings-controls
+  button[aria-pressed='true'] {
+  position: relative;
+  border-color: #b282d4;
+  background: #2c2531;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid #e5c9ff;
+  outline-offset: 1px;
+}
+
+:is(#modalConfigs, #modalMyPresets) .settings-controls button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+@media (max-width: 520px) {
+  #modalConfigs .settings-row:not(.settings-link) {
+    grid-template-columns: 25px minmax(0, 1fr);
+  }
+
+  #modalConfigs .settings-controls {
+    grid-column: 2;
+  }
+}
+
+@media (pointer: coarse) {
+  :is(#modalConfigs, #modalMyPresets) .settings-controls button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+#modalMyPresets .preset-list {
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+#modalMyPresets .preset-row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 3px;
+}
+
+#modalMyPresets .preset-row + .preset-row {
+  border-top: 1px solid #404040;
+}
+
+#modalMyPresets .preset-swatch {
+  width: 30px;
+  height: 30px;
+  border: 1px solid #737373;
+  border-radius: 4px;
+}
+
+#modalMyPresets .preset-name {
+  overflow-wrap: anywhere;
+}
+
+#modalMyPresets .preset-name h2 {
+  font-size: 0.75rem;
+}
+
+#modalMyPresets .preset-name p {
+  color: #ddd;
+}
+
+#modalMyPresets .preset-footer {
+  display: flex;
+  justify-content: center;
+  border-top: 2px solid #737373;
+  padding-top: 10px;
+}
+
+#modalMyPresets .settings-panel {
+  height: min(440px, 80dvh);
+}
+
+#modalMyPresets .preset-list {
+  flex: 1;
+}
+
+#modalMyPresets .preset-footer {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#modalMyPresets .preset-form {
+  display: grid;
+  gap: 10px;
+  padding: 6px 3px;
+}
+
+#modalMyPresets .preset-form label {
+  display: grid;
+  justify-items: start;
+  gap: 5px;
+  font-family: 'Silkscreen', monospace;
+  font-size: 0.75rem;
+}
+
+#modalMyPresets .preset-form input[type='text'] {
+  width: 100%;
+  min-width: 0;
+  border-bottom: 1px solid #a3a3a3;
+  background: transparent;
+  padding: 5px 0;
+  font-size: 1rem;
+}
+
+#modalMyPresets .preset-form input[type='text']:focus-visible {
+  border-bottom-color: #b282d4;
+  outline: none;
+}
+
+#modalMyPresets .preset-form input[type='color'] {
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  border: 1px solid #737373;
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+#modalMyPresets .preset-form input[type='color']::-webkit-color-swatch-wrapper {
+  padding: 3px;
+}
+
+#modalMyPresets .preset-form output {
+  color: #ddd;
+  font-size: 0.875rem;
+}
+
+@media (max-width: 420px) {
+  #modalMyPresets .preset-row {
+    grid-template-columns: 30px minmax(0, 1fr);
+  }
+
+  #modalMyPresets .preset-row .settings-controls {
+    grid-column: 2;
+  }
+}
+
+#modalMyPresets .preset-form .preset-color-field {
+  justify-items: center;
+}
