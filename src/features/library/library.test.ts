@@ -108,3 +108,24 @@ it('preserves the first occurrence and reassigns repeated IDs without dropping g
   expect(new Set(normalized.map((game) => String(game.uid))).size).toBe(3)
   expect(games[1].uid).toBe('42')
 })
+
+it('marks legacy games as completed and preserves explicit statuses on reload', () => {
+  const [legacy, unassigned, playing, backlog] = normalizeBackup([
+    oldGame,
+    { ...oldGame, status: null },
+    { ...oldGame, status: 'playing' },
+    { ...oldGame, status: 'backlog' },
+  ])
+  expect(legacy).toMatchObject({
+    status: 'completed',
+    achievements: '1',
+    maxachievements: '2',
+  })
+  expect(unassigned.status).toBeNull()
+  expect(playing.status).toBe('playing')
+  expect(backlog.status).toBeNull()
+  const games = [legacy, unassigned, playing, backlog]
+  expect(
+    readLegacyLibrary(storage({ gamelist_db: JSON.stringify(games) })),
+  ).toEqual({ status: 'ready', saved: { games, presets: undefined } })
+})

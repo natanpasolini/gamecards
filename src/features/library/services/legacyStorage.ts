@@ -66,7 +66,12 @@ export function normalizeBackup(games: readonly GameBackup[]): LibraryGame[] {
     return {
       ...game,
       ...(isCardDate(cardDate) && { cardDate }),
-      ...(isGameStatus(status) && { status }),
+      status:
+        status === undefined
+          ? 'completed'
+          : isGameStatus(status)
+            ? status
+            : null,
       ...(completedManually === true && { completedManually }),
       uid,
       background: game.background || [93, 42, 155],

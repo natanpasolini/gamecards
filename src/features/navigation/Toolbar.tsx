@@ -1,10 +1,16 @@
+import { StatisticsButton } from '../statistics/StatisticsPanel'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import './toolbarSearch.css'
 
-type ToolbarActions = { openGuide: () => void; openSettings: () => void }
+type ToolbarActions = {
+  openGuide: () => void
+  openSettings: () => void
+  openStatistics: () => void
+}
 
 export function Toolbar({
   openGuide,
+  openStatistics,
   openSettings,
   filters,
   cardActions,
@@ -47,6 +53,7 @@ export function Toolbar({
             <i className="inline-block absolute opacity-100 hn hn-question text-white text-[24px] transition duration-300 group-hover:opacity-0"></i>
             <i className="inline-block absolute opacity-0 hn hn-question-solid text-white text-[24px] transition duration-300 group-hover:opacity-100"></i>
           </button>
+          <StatisticsButton open={openStatistics} />
         </div>
         {cardActions}
         <div className="flex flex-row justify-end gap-[15px] flex-1">

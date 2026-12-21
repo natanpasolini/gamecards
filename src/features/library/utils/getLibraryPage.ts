@@ -1,3 +1,4 @@
+import { isComplete } from './isComplete'
 import { isGameStatus, type LibraryGame } from '../types/library'
 
 type ProgressFilters = { name?: string; status?: string; completion?: string }
@@ -7,13 +8,6 @@ function searchableTitle(value: string) {
     .normalize('NFD')
     .replace(/\p{M}/gu, '')
     .toLocaleLowerCase('pt-BR')
-}
-
-function isComplete(game: LibraryGame) {
-  const total = Number(game.maxachievements)
-  return total > 0
-    ? Number(game.achievements) === total
-    : game.completedManually === true
 }
 
 export function getLibraryPage(

@@ -1,11 +1,14 @@
+import { StatisticsButton } from '../statistics/StatisticsPanel'
 import { useState } from 'react'
 
 export function MobileMenu({
   openGuide,
   openSettings,
+  openStatistics,
 }: {
   openGuide: () => void
   openSettings: () => void
+  openStatistics: () => void
 }) {
   const [expanded, setExpanded] = useState(false)
   return (
@@ -35,6 +38,7 @@ export function MobileMenu({
           <i className="inline-block absolute opacity-100 hn hn-cog text-white text-[24px] transition duration-300 group-hover:opacity-0 group-hover:-rotate-90"></i>
           <i className="inline-block absolute opacity-0 hn hn-cog-solid text-white text-[24px] transition duration-300 group-hover:opacity-100 group-hover:-rotate-90"></i>
         </button>
+        <StatisticsButton open={openStatistics} />
         <div className="flex justify-start items-center gap-[15px] flex-1">
           <button
             type="button"

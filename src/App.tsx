@@ -1,3 +1,4 @@
+import { StatisticsPanel } from './features/statistics/StatisticsPanel'
 import { useRef, useState } from 'react'
 import { CardForm } from './features/card-editor/components/CardForm'
 import type { CardValues } from './features/card-editor/cardDraft'
@@ -33,6 +34,7 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
   )
   const [pageSize, setPageSize] = useState(readPageSize)
   const [form, setForm] = useState<{ game?: LibraryGame } | null>(null)
+  const statistics = useRef<HTMLDialogElement>(null)
   const guide = useRef<HTMLDialogElement>(null)
   const settings = useRef<HTMLDialogElement>(null)
 
@@ -68,6 +70,7 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
     setPageSize(size)
   }
 
+  const openStatistics = () => statistics.current?.showModal()
   const openGuide = () => guide.current?.showModal()
   const openSettings = () => settings.current?.showModal()
   const create = () => openCardForm()
@@ -113,11 +116,16 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
             cardActions={cardActions}
             filtering={filtering}
             openGuide={openGuide}
+            openStatistics={openStatistics}
             openSettings={openSettings}
           />
         )}
       />
-      <MobileMenu openGuide={openGuide} openSettings={openSettings} />
+      <MobileMenu
+        openGuide={openGuide}
+        openSettings={openSettings}
+        openStatistics={openStatistics}
+      />
       <Footer />
       <SettingsPanel
         dialog={settings}
@@ -129,6 +137,7 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
         savePresets={updatePresets}
       />
       <UserGuide dialog={guide} />
+      <StatisticsPanel dialog={statistics} games={games} />
     </>
   )
 }

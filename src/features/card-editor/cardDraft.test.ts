@@ -14,6 +14,7 @@ it('keeps the backup format when turning a draft into a new card', () => {
     color: '#336699',
   }
   expect(toCardValues(draft, false)).toEqual({
+    status: null,
     title: 'Jogo',
     year: '2025',
     hours: '12.5',

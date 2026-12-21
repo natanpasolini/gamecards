@@ -1,7 +1,6 @@
 export type CardContentKind = 'dlc' | 'demo'
 
 export const gameStatuses = {
-  backlog: 'Quero jogar',
   playing: 'Jogando',
   paused: 'Pausado',
   completed: 'Concluído',
@@ -29,7 +28,7 @@ export type LibraryGame = {
   desc: string
   contentKind?: CardContentKind
   earlyAccess?: boolean
-  status?: GameStatus
+  status?: GameStatus | null
   completedManually?: boolean
 }
 

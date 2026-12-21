@@ -100,7 +100,7 @@ export function toCardValues(draft: CardDraft, editing: boolean): CardValues {
     desc: draft.desc,
     contentKind: draft.contentKind || undefined,
     earlyAccess: draft.earlyAccess || undefined,
-    status: draft.status || undefined,
+    status: draft.status || null,
     completedManually:
       (Number(draft.maxachievements) <= 0 && draft.completedManually) ||
       undefined,

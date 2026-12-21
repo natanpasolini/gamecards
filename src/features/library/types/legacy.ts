@@ -1,8 +1,9 @@
 import type { LibraryGame } from './library'
 
 export type LegacyStorage = Pick<Storage, 'getItem'>
-type LegacyFields = 'uid' | 'desc' | 'imgstyle' | 'background'
+type LegacyFields = 'uid' | 'desc' | 'imgstyle' | 'background' | 'status'
 export type GameBackup = Omit<LibraryGame, LegacyFields> & {
+  status?: unknown
   uid?: LibraryGame['uid'] | null
   desc?: string | null
   imgstyle?: string[] | '' | null
