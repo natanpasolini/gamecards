@@ -6,13 +6,17 @@
   padding: 2px 0;
 }
 
+#modalConfigs .settings-section > h2 {
+  padding-inline: 12px;
+}
+
 #modalConfigs .settings-row {
   display: grid;
   grid-template-columns: 25px minmax(0, 1fr) auto;
   align-items: center;
   gap: 8px;
   width: 100%;
-  padding: 8px 5px;
+  padding: 8px 12px;
 }
 
 #modalConfigs .settings-icon {
@@ -25,13 +29,13 @@
 
 #modalConfigs .settings-link {
   text-align: left;
-  border-radius: 4px;
+  border-radius: 999px;
   cursor: pointer;
   transition: background-color 150ms ease;
 }
 
-#modalConfigs .settings-link:hover {
-  background: #ffffff09;
+#modalConfigs .settings-link:is(:hover, :focus-visible) {
+  background: #3c3c3c;
 }
 
 #modalConfigs .settings-link:focus-visible {

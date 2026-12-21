@@ -8,11 +8,9 @@ import {
 } from '../types/library'
 import { getLibraryPage } from '../utils/getLibraryPage'
 import { GameCard } from './GameCard'
+import { LibraryPagination } from './LibraryPagination'
 import { NewGameCard } from './NewGameCard'
 import './cardActions.css'
-
-const pageClass =
-  'rounded-full w-[12px] h-[12px] bg-neutral-700 transition duration-300 cursor-pointer hover:bg-neutral-600'
 
 function LibraryFilter({
   label,
@@ -271,27 +269,11 @@ export function Library({
             />
           ))}
         </div>
-        <div
-          className="flex flex-row justify-center items-center gap-4"
-          id="gamelistPages"
-        >
-          {Array.from({ length: result.totalPages }, (_, index) => {
-            const number = index + 1
-            return (
-              <button
-                type="button"
-                key={number}
-                data-pageid={number}
-                aria-label={'Página ' + number}
-                aria-current={number === currentPage ? 'page' : undefined}
-                className={
-                  pageClass + (number === currentPage ? ' bg-white' : '')
-                }
-                onClick={() => setPage(number)}
-              />
-            )
-          })}
-        </div>
+        <LibraryPagination
+          page={currentPage}
+          totalPages={result.totalPages}
+          onChange={setPage}
+        />
       </section>
     </>
   )

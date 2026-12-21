@@ -1,0 +1,62 @@
+.library-pagination {
+  width: min(1300px, calc(100% - 32px));
+}
+
+.library-page-dots,
+.library-page-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.library-page-dot {
+  flex: none;
+  border-radius: 50%;
+  background: #404040;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.library-page-dot:hover {
+  background: #525252;
+}
+
+.library-page-dot[aria-current='page'] {
+  background: white;
+}
+
+.library-page-controls {
+  gap: 8px;
+}
+
+.library-page-controls :is(button, select) {
+  min-height: 44px;
+  border: 1px solid #5f4b69;
+  border-radius: 5px;
+  background: #242025;
+  color: inherit;
+}
+
+.library-page-controls button {
+  flex: 0 0 44px;
+  cursor: pointer;
+}
+
+.library-page-controls button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.library-page-controls select {
+  appearance: auto;
+  min-width: 0;
+  padding-inline: 8px;
+  color-scheme: dark;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.library-pagination :is(button, select):focus-visible {
+  outline: 2px solid #b282d4;
+  outline-offset: 2px;
+}
