@@ -1,5 +1,4 @@
-import { SteamGridDbLogo } from '../../steamgriddb/SteamGridDbLogo'
-import { SteamGridDbPicker } from '../../steamgriddb/SteamGridDbPicker'
+import { SteamGridDbLogo } from './SteamGridDbLogo'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { CardPreview } from './CardPreview'
@@ -27,7 +26,6 @@ type FormSection = (typeof sections)[number]['id']
 
 type Props = {
   game?: LibraryGame
-  steamGridDbKey: string
   initialPresets: Record<string, string>
   close: () => void
   save: (values: CardValues) => void
@@ -36,7 +34,6 @@ type Props = {
 
 export function CardForm({
   game,
-  steamGridDbKey,
   initialPresets,
   close,
   save,
@@ -52,7 +49,6 @@ export function CardForm({
   const [back, setBack] = useState(false)
   const [changed, setChanged] = useState(editing)
   const [steamQuery, setSteamQuery] = useState('')
-  const [gridPickerOpen, setGridPickerOpen] = useState(false)
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -372,7 +368,7 @@ export function CardForm({
                   <div className="card-form-group">
                     <div className="card-form-group-heading">
                       <h3 className="font-silkscreen">Capa</h3>
-                      <div className="steamgriddb-actions">
+                      <div className="card-form-cover-actions">
                         <button
                           type="button"
                           className="flex flex-row gap-1 justify-center items-center bg-stone-800 rounded-md border border-stone-700 px-1 cursor-pointer hover:scale-105"
@@ -386,14 +382,16 @@ export function CardForm({
                             Steam
                           </span>
                         </button>
-                        <button
-                          type="button"
+                        <a
                           className="steamgriddb-cover-button font-silkscreen select-none"
-                          onClick={() => setGridPickerOpen(true)}
+                          href="https://www.steamgriddb.com/"
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label="Abrir SteamGridDB em outra aba"
                         >
                           <SteamGridDbLogo />
-                          SteamGridDB
-                        </button>
+                          SteamGridDB <span aria-hidden="true">↗</span>
+                        </a>
                       </div>
                     </div>
                     <label className="card-form-text-field">
@@ -537,17 +535,6 @@ export function CardForm({
           </form>
         </div>
       </dialog>
-      {gridPickerOpen && (
-        <SteamGridDbPicker
-          apiKey={steamGridDbKey}
-          query={draft.title}
-          close={() => setGridPickerOpen(false)}
-          select={(url) => {
-            update('imglink', url)
-            setGridPickerOpen(false)
-          }}
-        />
-      )}
       {steamQuery && (
         <SteamCoverPicker
           query={steamQuery}

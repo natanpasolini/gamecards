@@ -59,7 +59,11 @@ export function Library({
   games: LibraryGame[]
   pageSize: number
   actions: LibraryActions
-  renderToolbar: (filters: ReactNode, filtering: boolean) => ReactNode
+  renderToolbar: (
+    filters: ReactNode,
+    filtering: boolean,
+    cardActions: ReactNode,
+  ) => ReactNode
 }) {
   const grid = useRef<HTMLDivElement>(null)
   const [filters, setFilters] = useState(emptyFilters)
@@ -172,8 +176,56 @@ export function Library({
           </button>
         </>,
         filtering,
+        <div
+          className="library-actions"
+          role="group"
+          aria-label="Ações dos cards"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') setSelectionMode('view')
+          }}
+        >
+          <button
+            type="button"
+            className="library-action-icon"
+            aria-label="Criar card"
+            title="Criar card"
+            onClick={() => {
+              setSelectionMode('view')
+              actions.create()
+            }}
+          >
+            <i className="hn hn-plus" aria-hidden="true" />
+            <i className="hn hn-plus-solid" aria-hidden="true" />
+          </button>
+          {(
+            [
+              ['delete', 'trash', 'Excluir cards'],
+              ['edit', 'pencil', 'Editar cards'],
+            ] as const
+          ).map(([mode, icon, label]) => (
+            <button
+              key={mode}
+              type="button"
+              className="library-action-icon"
+              data-action={mode}
+              aria-label={label}
+              title={label}
+              disabled={!result.games.length}
+              aria-pressed={selectionMode === mode}
+              onClick={() =>
+                setSelectionMode((current) =>
+                  current === mode ? 'view' : mode,
+                )
+              }
+            >
+              <i className={'hn hn-' + icon} aria-hidden="true" />
+              <i className={'hn hn-' + icon + '-solid'} aria-hidden="true" />
+            </button>
+          ))}
+        </div>,
       )}
       <section
+        aria-label="Biblioteca"
         className="flex flex-col w-full gap-8 justify-start items-center py-10 bg-stone-900"
         style={{ minHeight: '100vh' }}
         onKeyDown={(event) => {
@@ -181,64 +233,10 @@ export function Library({
             setSelectionMode('view')
         }}
       >
-        <div className="library-heading">
-          <h2 className="font-silkscreen">Biblioteca</h2>
-          <div
-            className="library-actions font-silkscreen"
-            role="group"
-            aria-label="Ações da biblioteca"
-          >
-            <button
-              type="button"
-              className="btn library-action-icon"
-              data-action="delete"
-              aria-label="Excluir cards"
-              title="Excluir cards"
-              disabled={!result.games.length}
-              aria-pressed={selectionMode === 'delete'}
-              onClick={() =>
-                setSelectionMode((current) =>
-                  current === 'delete' ? 'view' : 'delete',
-                )
-              }
-            >
-              <i className="hn hn-trash-solid" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="btn library-action-icon"
-              data-action="edit"
-              aria-label="Editar cards"
-              title="Editar cards"
-              disabled={!result.games.length}
-              aria-pressed={selectionMode === 'edit'}
-              onClick={() =>
-                setSelectionMode((current) =>
-                  current === 'edit' ? 'view' : 'edit',
-                )
-              }
-            >
-              <i className="hn hn-pencil-solid" aria-hidden="true" />
-            </button>
-            <button
-              type="button"
-              className="btn gamecard-bg-basic gamecard-border-basic"
-              onClick={() => {
-                setSelectionMode('view')
-                actions.create()
-              }}
-            >
-              <span aria-hidden="true">+</span> Novo jogo
-            </button>
-          </div>
-          <p
-            className="library-selection-hint font-pixelify-sans"
-            role="status"
-          >
-            {selectionMode === 'edit' && 'Selecione o card que quer editar.'}
-            {selectionMode === 'delete' && 'Selecione o card que quer excluir.'}
-          </p>
-        </div>
+        <p className="library-selection-hint font-pixelify-sans" role="status">
+          {selectionMode === 'edit' && 'Selecione o card que quer editar.'}
+          {selectionMode === 'delete' && 'Selecione o card que quer excluir.'}
+        </p>
         {filtering && result.totalPages === 0 && (
           <p role="status" className="font-pixelify-sans">
             Nenhum jogo encontrado.

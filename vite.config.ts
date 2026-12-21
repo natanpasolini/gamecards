@@ -6,17 +6,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   base: './',
-  server: {
-    proxy: {
-      '^/steamgriddb-api/(search/autocomplete/[^/?]+|grids/game/[1-9][0-9]*)([?]|$)':
-        {
-          target: 'https://www.steamgriddb.com',
-          changeOrigin: true,
-          rewrite: (path) => path.replace('/steamgriddb-api', '/api/v2'),
-          proxyTimeout: 10000,
-        },
-    },
-  },
   plugins: [
     react(),
     tailwindcss(),

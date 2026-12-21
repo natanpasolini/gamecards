@@ -1,79 +1,63 @@
-.library-heading {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  width: min(100%, 1300px);
-  padding-inline: 16px;
-}
-
 .library-actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  justify-content: center;
+  gap: 15px;
 }
 
-.library-actions .btn {
-  min-height: 36px;
-  padding-inline: 9px;
-  font-size: 0.75rem;
-}
-
-.library-actions .library-action-icon {
+.library-action-icon {
+  display: grid;
+  place-items: center;
   width: 36px;
-  padding-inline: 0;
-  font-size: 1rem;
-  color: var(--action-ink);
-  background: radial-gradient(
-    circle,
-    var(--action-center) 0%,
-    var(--action-end) 100%
-  );
-  border-color: var(--action-edge);
+  height: 36px;
+  border-radius: 50%;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
 }
 
-.library-action-icon[data-action='edit'] {
-  --action-center: rgb(48 112 155 / 70%);
-  --action-end: rgb(20 44 69 / 70%);
-  --action-edge: #5185aa;
-  --action-ink: #e5f6ff;
-  --action-hover: rgb(60 136 183 / 80%);
+.library-action-icon i {
+  grid-area: 1 / 1;
+  transition: opacity 300ms;
 }
 
-.library-action-icon[data-action='delete'] {
-  --action-center: rgb(151 43 64 / 70%);
-  --action-end: rgb(77 22 37 / 70%);
-  --action-edge: #b05065;
-  --action-ink: #fff1f3;
-  --action-hover: rgb(186 56 80 / 80%);
+.library-action-icon i + i,
+.library-action-icon:not(:disabled):is(:hover, [aria-pressed='true'])
+  i:first-child {
+  opacity: 0;
 }
 
-.library-actions .library-action-icon:not(:disabled):hover {
-  --action-center: var(--action-hover);
+.library-action-icon:not(:disabled):is(:hover, [aria-pressed='true']) {
+  background: #404040;
 }
 
-.library-actions .library-action-icon[aria-pressed='true'] {
-  outline: 2px solid var(--action-edge);
+.library-action-icon:not(:disabled):is(:hover, [aria-pressed='true']) i + i {
+  opacity: 1;
+}
+
+.library-action-icon[data-action='delete'] i + i {
+  color: #f87171;
+}
+
+.library-action-icon[data-action='edit'] i + i {
+  color: #67e8f9;
+}
+
+.library-action-icon:focus-visible {
+  outline: 2px solid white;
   outline-offset: 2px;
 }
 
-.library-actions .library-action-icon:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
-}
-
-.library-actions .library-action-icon:disabled {
+.library-action-icon:disabled {
+  cursor: default;
   opacity: 0.45;
 }
 
 .library-selection-hint {
-  flex: 0 0 100%;
   color: #e5c9ff;
 }
 
 .library-selection-hint:empty {
-  margin-top: -8px;
+  position: absolute;
 }
 
 body:has(#gamelist[data-selection-mode='edit']),
@@ -91,11 +75,14 @@ body:has(#gamelist[data-selection-mode='delete']),
 }
 
 @media (pointer: coarse) {
-  .library-actions .btn {
-    min-height: 44px;
-  }
-
-  .library-actions .library-action-icon {
+  .library-action-icon {
     width: 44px;
+    height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .library-action-icon i {
+    transition: none;
   }
 }

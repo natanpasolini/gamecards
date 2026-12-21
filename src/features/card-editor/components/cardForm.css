@@ -366,3 +366,39 @@
 .card-form-completion small {
   color: #c5b9cc;
 }
+
+.card-form-cover-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.steamgriddb-cover-button {
+  display: inline-flex;
+  min-height: 26px;
+  align-items: center;
+  gap: 4px;
+  padding-inline: 6px;
+  border: 1px solid #386184;
+  border-radius: 6px;
+  background: #1e3447;
+  color: #e2f3ff;
+  cursor: pointer;
+}
+
+.steamgriddb-cover-button .steamgriddb-logo {
+  width: 18px;
+  height: 18px;
+  color: #5fb4f0;
+}
+
+.steamgriddb-cover-button:hover {
+  background: #264764;
+  transform: scale(1.05);
+}
+
+.steamgriddb-cover-button:focus-visible {
+  outline: 2px solid #5fb4f0;
+  outline-offset: 2px;
+}

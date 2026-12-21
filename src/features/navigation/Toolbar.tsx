@@ -7,8 +7,10 @@ export function Toolbar({
   openGuide,
   openSettings,
   filters,
+  cardActions,
   filtering,
 }: ToolbarActions & {
+  cardActions: ReactNode
   filters: ReactNode
   filtering: boolean
 }) {
@@ -46,6 +48,7 @@ export function Toolbar({
             <i className="inline-block absolute opacity-0 hn hn-question-solid text-white text-[24px] transition duration-300 group-hover:opacity-100"></i>
           </button>
         </div>
+        {cardActions}
         <div className="flex flex-row justify-end gap-[15px] flex-1">
           <div
             className="toolbar-search"

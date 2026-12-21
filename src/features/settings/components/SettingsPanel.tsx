@@ -1,4 +1,3 @@
-import { SteamGridDbSettings } from '../../steamgriddb/SteamGridDbSettings'
 import { ImportReview } from './ImportReview'
 import { PatchNotes } from '../../help/PatchNotes'
 import { useLayoutEffect, useRef, useState } from 'react'
@@ -71,8 +70,6 @@ function Row({
 
 export function SettingsPanel({
   dialog,
-  steamGridDb,
-  saveSteamGridDb,
   games,
   presets,
   pageSize,
@@ -81,8 +78,6 @@ export function SettingsPanel({
   savePresets,
 }: {
   dialog: RefObject<HTMLDialogElement | null>
-  steamGridDb: { key: string; remember: boolean }
-  saveSteamGridDb: (key: string, remember: boolean) => void
   games: LibraryGame[]
   presets: PresetBackup
   pageSize: PageSize
@@ -182,14 +177,6 @@ export function SettingsPanel({
                 title="Presets"
                 description="Veja e gerencie suas cores salvas."
                 action={() => manager.current?.showModal()}
-              />
-            </Section>
-            <Section title={'INTEGRAÇÕES'}>
-              <SteamGridDbSettings
-                settingsDialog={dialog}
-                apiKey={steamGridDb.key}
-                remember={steamGridDb.remember}
-                save={saveSteamGridDb}
               />
             </Section>
             <Section title="OUTROS">
