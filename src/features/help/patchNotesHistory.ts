@@ -30,7 +30,7 @@ export const currentRelease: {
     {
       type: 'UPDATE',
       label: 'Card Creator/Editor',
-      text: 'O card creator/editor compartilham de um só menu e agora possuem opção para jogos em acesso antecipado, dlcs e demos.',
+      text: 'O card creator/editor compartilham de um só menu e agora possuem opção para jogos em acesso antecipado, dlcs e demos. Foi adicionado também status de jogo e alteração de data.',
     },
     {
       type: 'FEATURE',
@@ -43,9 +43,19 @@ export const currentRelease: {
       text: 'Novo menu de presets nas configurações, com troca de nome e criação de presets.',
     },
     {
+      type: 'FEATURE',
+      label: 'Estatísticas',
+      text: 'Novo menu de estatísticas, que mostra seus jogos mais jogados, jogos por notas e status, horas totais e outros dados.',
+    },
+    {
       type: 'BUGFIX',
       label: 'Steam API',
       text: 'Consertado os erros de conexão ao pesquisar imagem usando a API da steam.',
+    },
+    {
+      type: 'BUGFIX',
+      label: 'Diversos',
+      text: 'Muitos bugs corrigidos.',
     },
   ],
 }
