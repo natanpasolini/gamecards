@@ -1,6 +1,6 @@
 import { parseGameBackup, parsePresetBackup } from './backupFormat'
 import type { GameBackup, LegacyStorage, PresetBackup } from '../types/legacy'
-import type { LibraryGame } from '../types/library'
+import { isGameStatus, type LibraryGame } from '../types/library'
 
 const gamesKey = 'gamelist_db'
 const presetsKey = 'presets'
@@ -55,7 +55,7 @@ export function normalizeBackup(games: readonly GameBackup[]): LibraryGame[] {
   const used = new Set(games.map(({ uid }) => String(uid)))
   const seen = new Set<string>()
   let next = Date.now()
-  return games.map((game) => {
+  return games.map(({ status, completedManually, ...game }) => {
     let uid = game.uid
     if (uid == null || uid === '' || seen.has(String(uid))) {
       while (used.has(String(next))) next++
@@ -64,6 +64,8 @@ export function normalizeBackup(games: readonly GameBackup[]): LibraryGame[] {
     seen.add(String(uid))
     return {
       ...game,
+      ...(isGameStatus(status) && { status }),
+      ...(completedManually === true && { completedManually }),
       uid,
       background: game.background || [93, 42, 155],
       imgstyle: game.imgstyle || ['object-fill', 'object-center'],

@@ -1,4 +1,9 @@
-import type { CardContentKind, LibraryGame } from '../library/types/library'
+import {
+  isGameStatus,
+  type CardContentKind,
+  type GameStatus,
+  type LibraryGame,
+} from '../library/types/library'
 
 export type CardDraft = {
   title: string
@@ -14,6 +19,8 @@ export type CardDraft = {
   desc: string
   contentKind: CardContentKind | ''
   earlyAccess: boolean
+  status: GameStatus | ''
+  completedManually: boolean
 }
 
 export type CardValues = Omit<LibraryGame, 'uid'>
@@ -58,6 +65,8 @@ export function createDraft(game?: LibraryGame): CardDraft {
         ? game.contentKind
         : '',
     earlyAccess: game?.earlyAccess === true,
+    status: isGameStatus(game?.status) ? game.status : '',
+    completedManually: game?.completedManually === true,
   }
 }
 
@@ -82,5 +91,9 @@ export function toCardValues(draft: CardDraft, editing: boolean): CardValues {
     desc: draft.desc,
     contentKind: draft.contentKind || undefined,
     earlyAccess: draft.earlyAccess || undefined,
+    status: draft.status || undefined,
+    completedManually:
+      (Number(draft.maxachievements) <= 0 && draft.completedManually) ||
+      undefined,
   }
 }

@@ -40,3 +40,37 @@ it('has no pages when there are no matches or the library is empty', () => {
   })
   expect(getLibraryPage([], '', '', 1, 6)).toEqual({ totalPages: 0, games: [] })
 })
+
+it('combines accent-insensitive name search, status and both ways to reach 100%', () => {
+  const manual = {
+    ...game,
+    title: 'Ação',
+    maxachievements: '0',
+    completedManually: true,
+    status: 'completed',
+  } satisfies LibraryGame
+  const automatic = {
+    ...manual,
+    uid: 2,
+    maxachievements: '2',
+    achievements: '2',
+    completedManually: undefined,
+  }
+  const incomplete = {
+    ...manual,
+    uid: 3,
+    maxachievements: '2',
+    achievements: '1',
+  }
+  const legacy = { ...automatic, uid: 4, status: undefined }
+  expect(
+    getLibraryPage([manual, automatic, incomplete, legacy], '2024', 'A', 1, 6, {
+      name: ' ACAO ',
+      status: 'completed',
+      completion: 'complete',
+    }).games,
+  ).toEqual([automatic, manual])
+  expect(
+    getLibraryPage([manual, legacy], '', '', 1, 6, { status: 'none' }).games,
+  ).toEqual([legacy])
+})

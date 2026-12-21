@@ -1,4 +1,6 @@
 import { expect, it } from 'vitest'
+import { parseGameBackup } from '../library/services/backupFormat'
+import { normalizeBackup } from '../library/services/legacyStorage'
 import { createDraft, toCardValues } from './cardDraft'
 
 it('keeps the backup format when turning a draft into a new card', () => {
@@ -63,4 +65,20 @@ it('restores badge choices and can clear them when editing an existing card', ()
   expect(
     JSON.parse(JSON.stringify({ ...saved, ...cleared })),
   ).not.toHaveProperty('earlyAccess')
+})
+
+it('round-trips optional progress through backups and clears manual completion when achievements are added', () => {
+  const values = toCardValues(
+    { ...createDraft(), status: 'completed', completedManually: true },
+    false,
+  )
+  const [restored] = normalizeBackup(
+    parseGameBackup(JSON.stringify([{ ...values, uid: 42 }])),
+  )
+  const draft = createDraft(restored)
+  expect(draft).toMatchObject({ status: 'completed', completedManually: true })
+  expect(
+    toCardValues({ ...draft, maxachievements: '5' }, true).completedManually,
+  ).toBeUndefined()
+  expect(createDraft()).toMatchObject({ status: '', completedManually: false })
 })

@@ -23,14 +23,15 @@ import {
   type PageSize,
 } from './features/settings/pageSize'
 
+const emptyGames: LibraryGame[] = []
+
 export function App({ saved }: { saved: SavedLibrary | null }) {
   const [storedGames, setGames] = useState(saved?.games ?? null)
-  const games = storedGames ?? []
+  const games = storedGames ?? emptyGames
   const [presets, setPresets] = useState<PresetBackup>(
     () => saved?.presets ?? { default: '#542989' },
   )
   const [pageSize, setPageSize] = useState(readPageSize)
-  const [libraryRevision, setLibraryRevision] = useState(0)
   const [form, setForm] = useState<{ game?: LibraryGame } | null>(null)
   const guide = useRef<HTMLDialogElement>(null)
   const settings = useRef<HTMLDialogElement>(null)
@@ -42,7 +43,6 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
   function updateGames(values: LibraryGame[]) {
     persistGames(values)
     setGames(values)
-    setLibraryRevision((revision) => revision + 1)
   }
 
   function updatePresets(values: PresetBackup) {
@@ -66,7 +66,6 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
   function changePageSize(size: PageSize) {
     storePageSize(size)
     setPageSize(size)
-    setLibraryRevision((revision) => revision + 1)
   }
 
   const openGuide = () => guide.current?.showModal()
@@ -90,10 +89,8 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
         <LibraryHeader count={storedGames?.length} />
       </header>
       <Library
-        key={libraryRevision}
         games={games}
         pageSize={pageSize}
-        refreshed={Boolean(storedGames || libraryRevision)}
         actions={{
           create,
           edit: (uid) => {
@@ -110,9 +107,10 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
               updateGames(games.filter((_, position) => position !== index))
           },
         }}
-        renderToolbar={(filters) => (
+        renderToolbar={(filters, filtering) => (
           <Toolbar
             filters={filters}
+            filtering={filtering}
             openGuide={openGuide}
             openSettings={openSettings}
           />

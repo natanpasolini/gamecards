@@ -346,3 +346,23 @@
     min-height: 44px;
   }
 }
+
+.card-form-completion {
+  display: grid;
+  gap: 4px;
+}
+
+.card-form-completion span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-form-completion input {
+  appearance: auto;
+  accent-color: #8b59c0;
+}
+
+.card-form-completion small {
+  color: #c5b9cc;
+}

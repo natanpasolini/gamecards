@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type {
-  CardSelectionMode,
-  LibraryActions,
-  LibraryGame,
+import {
+  gameStatuses,
+  type CardSelectionMode,
+  type LibraryActions,
+  type LibraryGame,
 } from '../types/library'
 import { getLibraryPage } from '../utils/getLibraryPage'
 import { GameCard } from './GameCard'
@@ -14,42 +15,39 @@ const pageClass =
   'rounded-full w-[12px] h-[12px] bg-neutral-700 transition duration-300 cursor-pointer hover:bg-neutral-600'
 
 function LibraryFilter({
-  id,
   label,
   all,
   options,
   value,
   change,
 }: {
-  id: string
   label: string
   all: string
-  options: string[]
+  options: readonly (readonly [string, string])[]
   value: string
   change: (value: string) => void
 }) {
   return (
-    <div className="flex items-center rounded text-white relative w-[100px]">
-      <select
-        id={id}
-        aria-label={label}
-        value={value}
-        onChange={(event) => change(event.target.value)}
-        className="disabled:opacity-20 peer z-1 pl-2 border rounded border-white appearance-none bg-transparent outline-none cursor-pointer w-full font-silkscreen"
-      >
-        <option value="" disabled>
-          {label}
-        </option>
-        <option value="all">{all}</option>
-        {options.map((option) => (
-          <option key={option} value={option}>
-            {option}
+    <label>
+      {label}
+      <select value={value} onChange={(event) => change(event.target.value)}>
+        <option value="">{all}</option>
+        {options.map(([key, text]) => (
+          <option key={key} value={key}>
+            {text}
           </option>
         ))}
       </select>
-      <i className="hn hn-chevron-up absolute select-none z-0 right-3 text-[12px] peer-disabled:opacity-20 peer-focus:rotate-180 transform transition" />
-    </div>
+    </label>
   )
+}
+
+const emptyFilters = {
+  name: '',
+  year: '',
+  score: '',
+  status: '',
+  completion: '',
 }
 
 export function Library({
@@ -57,30 +55,32 @@ export function Library({
   pageSize,
   actions,
   renderToolbar,
-  refreshed,
 }: {
   games: LibraryGame[]
   pageSize: number
   actions: LibraryActions
-  renderToolbar: (filters: ReactNode) => ReactNode
-  refreshed: boolean
+  renderToolbar: (filters: ReactNode, filtering: boolean) => ReactNode
 }) {
   const grid = useRef<HTMLDivElement>(null)
-  const [year, setYear] = useState('')
-  const [score, setScore] = useState('')
+  const [filters, setFilters] = useState(emptyFilters)
+  const { name, year, score, status, completion } = filters
+  const filtering = Boolean(
+    name.trim() || year || score || status || completion,
+  )
   const [page, setPage] = useState(1)
   const [selectionMode, setSelectionMode] = useState<CardSelectionMode>('view')
   const years = [...new Set(games.map((game) => String(game.year)))].sort(
     (a, b) => Number(b) - Number(a),
   )
   const scores = [...new Set(games.map((game) => game.score))].sort().reverse()
-  const result = getLibraryPage(
-    games,
-    year === 'all' ? '' : year,
-    score === 'all' ? '' : score,
-    page,
-    pageSize,
-  )
+  const result = getLibraryPage(games, year, score, page, pageSize, filters)
+  const currentPage = Math.min(page, Math.max(1, result.totalPages))
+
+  function updateFilters(next: typeof filters) {
+    setFilters(next)
+    setPage(1)
+    setSelectionMode('view')
+  }
 
   useEffect(() => {
     const timers: number[] = []
@@ -107,37 +107,71 @@ export function Library({
       observer.disconnect()
       timers.forEach((timer) => window.clearTimeout(timer))
     }
-  }, [year, score, page])
+  }, [games, filters, currentPage, pageSize])
 
   return (
     <>
       {renderToolbar(
         <>
-          <LibraryFilter
-            id="year-filter"
-            label="Ano"
-            all="Todos"
-            options={years}
-            value={year}
-            change={(value) => {
-              setYear(value)
-              setPage(1)
-              setSelectionMode('view')
-            }}
-          />
-          <LibraryFilter
-            id="score-filter"
-            label={refreshed ? 'NOTA' : 'Nota'}
-            all="Todas"
-            options={scores}
-            value={score}
-            change={(value) => {
-              setScore(value)
-              setPage(1)
-              setSelectionMode('view')
-            }}
-          />
+          <label className="library-search-name">
+            Nome do jogo
+            <input
+              type="search"
+              placeholder="Buscar por nome…"
+              value={name}
+              onChange={(event) =>
+                updateFilters({ ...filters, name: event.target.value })
+              }
+            />
+          </label>
+          <div className="library-search-filters">
+            <LibraryFilter
+              label="Ano"
+              all="Todos"
+              value={year}
+              options={years.map((value) => [value, value])}
+              change={(value) => updateFilters({ ...filters, year: value })}
+            />
+            <LibraryFilter
+              label="Nota"
+              all="Todas"
+              value={score}
+              options={scores.map((value) => [value, value])}
+              change={(value) => updateFilters({ ...filters, score: value })}
+            />
+            <LibraryFilter
+              label="Status"
+              all="Todos"
+              value={status}
+              options={[
+                ['none', 'Sem status'],
+                ...Object.entries(gameStatuses),
+              ]}
+              change={(value) => updateFilters({ ...filters, status: value })}
+            />
+            <LibraryFilter
+              label="Conclusão"
+              all="Todas"
+              value={completion}
+              options={[
+                ['complete', '100%'],
+                ['incomplete', 'Abaixo de 100%'],
+              ]}
+              change={(value) =>
+                updateFilters({ ...filters, completion: value })
+              }
+            />
+          </div>
+          <button
+            className="library-search-clear btn gamecard-bg-basic gamecard-border-basic font-silkscreen"
+            type="button"
+            disabled={!filtering && !name}
+            onClick={() => updateFilters(emptyFilters)}
+          >
+            Limpar filtros
+          </button>
         </>,
+        filtering,
       )}
       <section
         className="flex flex-col w-full gap-8 justify-start items-center py-10 bg-stone-900"
@@ -205,6 +239,11 @@ export function Library({
             {selectionMode === 'delete' && 'Selecione o card que quer excluir.'}
           </p>
         </div>
+        {filtering && result.totalPages === 0 && (
+          <p role="status" className="font-pixelify-sans">
+            Nenhum jogo encontrado.
+          </p>
+        )}
         <div
           ref={grid}
           className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 w-full max-w-[1300px] justify-items-center"
@@ -214,7 +253,7 @@ export function Library({
           {games.length === 0 && <NewGameCard onCreate={actions.create} />}
           {result.games.map((game, index) => (
             <GameCard
-              key={JSON.stringify([year, score, page, game.uid, index])}
+              key={JSON.stringify([game.uid, index])}
               game={game}
               selectionMode={selectionMode}
               onSelect={(selected) => {
@@ -246,8 +285,10 @@ export function Library({
                 key={number}
                 data-pageid={number}
                 aria-label={'Página ' + number}
-                aria-current={number === page ? 'page' : undefined}
-                className={pageClass + (number === page ? ' bg-white' : '')}
+                aria-current={number === currentPage ? 'page' : undefined}
+                className={
+                  pageClass + (number === currentPage ? ' bg-white' : '')
+                }
                 onClick={() => setPage(number)}
               />
             )

@@ -9,11 +9,15 @@ import {
   type CardDraft,
   type CardValues,
 } from '../cardDraft'
-import type { LibraryGame } from '../../library/types/library'
+import {
+  gameStatuses,
+  isGameStatus,
+  type LibraryGame,
+} from '../../library/types/library'
 
 const sections = [
   { id: 'game', label: 'Jogo' },
-  { id: 'rating', label: 'Avaliação' },
+  { id: 'progress', label: 'Progresso' },
   { id: 'appearance', label: 'Aparência' },
 ] as const
 
@@ -52,10 +56,16 @@ export function CardForm({
 
   function update<K extends keyof CardDraft>(key: K, value: CardDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }))
+    if (key === 'status' || key === 'completedManually') return
     setChanged(true)
     if (key !== 'color') setBack(key === 'desc')
   }
-  function field(key: Exclude<keyof CardDraft, 'earlyAccess' | 'contentKind'>) {
+  function field(
+    key: Exclude<
+      keyof CardDraft,
+      'earlyAccess' | 'contentKind' | 'status' | 'completedManually'
+    >,
+  ) {
     return {
       value: draft[key],
       onChange: (
@@ -108,7 +118,7 @@ export function CardForm({
       return
     }
     if (Number(draft.maxachievements) < Number(draft.achievements)) {
-      setSection('rating')
+      setSection('progress')
       window.alert('Maximo de conquistas menor que o alcançado!')
       return
     }
@@ -225,6 +235,25 @@ export function CardForm({
                         }
                       />
                     </label>
+                    <label className="card-form-text-field">
+                      Nota
+                      <select
+                        id="inputGameScore"
+                        {...field('score')}
+                        className="font-silkscreen"
+                      >
+                        <option value="N/A" disabled>
+                          NOTA
+                        </option>
+                        <option value="SSS">SSS</option>
+                        <option value="SS">SS</option>
+                        <option value="S">S</option>
+                        <option value="A">A</option>
+                        <option value="B">B</option>
+                        <option value="C">C</option>
+                        <option value="D">D</option>
+                      </select>
+                    </label>
                   </div>
                   <div className="card-form-group">
                     <label htmlFor="inputGameDesc" className="font-silkscreen">
@@ -239,11 +268,52 @@ export function CardForm({
                   </div>
                 </section>
                 <section
-                  id="card-form-rating"
-                  hidden={section !== 'rating'}
+                  id="card-form-progress"
+                  hidden={section !== 'progress'}
                   className="card-form-section"
-                  aria-label="Avaliação"
+                  aria-label="Progresso"
                 >
+                  <div className="card-form-group">
+                    <h3 className="font-silkscreen">Progresso</h3>
+                    <label className="card-form-text-field">
+                      Status
+                      <select
+                        value={draft.status}
+                        onChange={(event) => {
+                          const status = event.target.value
+                          update('status', isGameStatus(status) ? status : '')
+                        }}
+                      >
+                        <option value="">Sem status</option>
+                        {Object.entries(gameStatuses).map(([value, label]) => (
+                          <option key={value} value={value}>
+                            {label}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    {Number(draft.maxachievements) <= 0 ? (
+                      <label className="card-form-completion font-pixelify-sans">
+                        <span>
+                          <input
+                            type="checkbox"
+                            checked={draft.completedManually}
+                            onChange={(event) =>
+                              update('completedManually', event.target.checked)
+                            }
+                          />
+                          Marcar como 100%
+                        </span>
+                        <small>
+                          Disponível para jogos sem conquistas cadastradas.
+                        </small>
+                      </label>
+                    ) : (
+                      <p className="font-pixelify-sans">
+                        O 100% é calculado pelas conquistas cadastradas.
+                      </p>
+                    )}
+                  </div>
                   <div className="card-form-group">
                     <h3 className="font-silkscreen">CONQUISTAS</h3>
                     <div className="card-form-pair">
@@ -270,43 +340,22 @@ export function CardForm({
                     </div>
                   </div>
                   <div className="card-form-group">
-                    <h3 className="font-silkscreen">HORAS & NOTA</h3>
-                    <div className="card-form-pair">
-                      <label className="card-form-text-field">
-                        Horas jogadas
-                        <input
-                          type="number"
-                          step="0.1"
-                          required
-                          min="1"
-                          max="100000"
-                          onBlur={() => clamp('hours', 1, 100000)}
-                          placeholder="HORAS"
-                          id="inputGameHours"
-                          {...field('hours')}
-                          className="min-w-0 border-b border-white font-silkscreen text-white outline-none"
-                        />
-                      </label>
-                      <label className="card-form-text-field">
-                        Nota
-                        <select
-                          id="inputGameScore"
-                          {...field('score')}
-                          className="font-silkscreen"
-                        >
-                          <option value="N/A" disabled>
-                            NOTA
-                          </option>
-                          <option value="SSS">SSS</option>
-                          <option value="SS">SS</option>
-                          <option value="S">S</option>
-                          <option value="A">A</option>
-                          <option value="B">B</option>
-                          <option value="C">C</option>
-                          <option value="D">D</option>
-                        </select>
-                      </label>
-                    </div>
+                    <h3 className="font-silkscreen">Tempo de jogo</h3>
+                    <label className="card-form-text-field">
+                      Horas jogadas
+                      <input
+                        type="number"
+                        step="0.1"
+                        required
+                        min="1"
+                        max="100000"
+                        onBlur={() => clamp('hours', 1, 100000)}
+                        placeholder="HORAS"
+                        id="inputGameHours"
+                        {...field('hours')}
+                        className="min-w-0 border-b border-white font-silkscreen text-white outline-none"
+                      />
+                    </label>
                   </div>
                 </section>
                 <section
