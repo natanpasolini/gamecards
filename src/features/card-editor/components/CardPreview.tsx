@@ -1,3 +1,4 @@
+import { CardBadges } from '../../library/components/CardBadges'
 import { cardBackground, type CardDraft } from '../cardDraft'
 export function CardPreview({
   draft,
@@ -12,17 +13,17 @@ export function CardPreview({
   const imagePosition = draft.imgPos || 'object-center'
   const style = changed ? cardBackground(draft.color) : undefined
   return (
-    <div className="hover-3d h-full min-h-[400px]">
+    <div className="card-preview-frame">
       <figure>
         <div
-          className={`${back ? 'hidden' : 'hidden md:flex'} rounded-xl flex-col py-6 px-4 shadow-md w-[400px] backdrop-blur-md border`}
+          className={`${back ? 'hidden' : 'flex'} rounded-xl flex-col py-6 px-4 shadow-md w-full backdrop-blur-md border`}
           style={style}
           id="previewcardCard"
         >
           <div className="relative">
-            <div className="px-[6px] rounded flex justify-center items-center absolute -rotate-30 select-none top-1 -left-3">
+            <div className="px-[6px] rounded flex justify-center items-center card-year absolute -rotate-30 select-none top-1 -left-3">
               <span
-                className="text-white text-2xl leading-none font-silkscreen text-ultra-strong drop-shadow-xl/80"
+                className="text-white text-2xl leading-none font-silkscreen"
                 id="previewcardYear"
               >
                 {draft.year || (changed ? 'ANO' : 'ANO!')}
@@ -30,12 +31,16 @@ export function CardPreview({
             </div>
             <div className="w-full px-5 py-3">
               <div className="border-2 rounded">
-                <div className="aspect-video flex justify-center">
+                <div className="card-cover aspect-video flex justify-center">
                   <img
                     src={draft.imglink || './src/assets/placeholder.webp'}
                     alt=""
                     className={`aspect-video border border-white rounded ${changed ? imageStyle + ' ' + imagePosition : ''}`}
                     id="previewcardImg"
+                  />
+                  <CardBadges
+                    contentKind={draft.contentKind}
+                    earlyAccess={draft.earlyAccess}
                   />
                 </div>
               </div>
@@ -94,19 +99,21 @@ export function CardPreview({
           </div>
         </div>
         <div
-          className="rounded-xl flex flex-col py-6 pb-3 px-4 shadow-md w-[320px] h-full md:w-[350px] lg:w-[400px] max-h-[400px] backdrop-blur-md border"
+          className="rounded-xl flex flex-col py-6 pb-3 px-4 shadow-md w-full max-h-[400px] backdrop-blur-md border"
           id="versoCreator"
           style={style}
           hidden={!back}
         >
-          <h1 className="font-silkscreen text-white text-shadow-[2px_2px_4px_rgba(0,0,0,1)] truncate"></h1>
-          <div className="w-full flex-1 bg-black/25 border border-black rounded overflow-y-scroll">
-            <h1
+          <h1 className="font-silkscreen text-white text-shadow-[2px_2px_4px_rgba(0,0,0,1)] truncate">
+            {draft.title || 'TÍTULO'}
+          </h1>
+          <div className="card-description w-full flex-1 bg-black/25 border border-black rounded">
+            <p
               className="font-pixelify-sans p-2 opacity-90 select-none"
               id="previewcardDesc"
             >
               {draft.desc}
-            </h1>
+            </p>
           </div>
           <div className="flex flex-row items-end justify-between w-full min-h-[20%]">
             <div className="bg-black/10 rounded px-2">

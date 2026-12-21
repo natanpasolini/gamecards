@@ -1,12 +1,15 @@
+import { CardBadges } from './CardBadges'
 import { useState } from 'react'
-import type { LibraryGame, LibraryActions } from '../types/library'
+import type { CardSelectionMode, LibraryGame } from '../types/library'
 
 export function GameCard({
   game,
-  actions,
+  selectionMode,
+  onSelect,
 }: {
   game: LibraryGame
-  actions: LibraryActions
+  selectionMode: CardSelectionMode
+  onSelect: (game: LibraryGame) => void
 }) {
   const {
     uid,
@@ -39,11 +42,15 @@ export function GameCard({
     borderColor: `rgb(${r},${g},${b})`,
   }
   const dataFormatada = new Date(uid).toLocaleDateString('pt-BR')
-  function handleClick() {
-    const { mode } = actions
-    if (mode === 'default') setFlipped(!flipped)
-    if (mode === 'edit') actions.edit(uid)
-    if (mode === 'trash') actions.remove(uid)
+  const action =
+    selectionMode === 'edit'
+      ? 'Editar'
+      : selectionMode === 'delete'
+        ? 'Excluir'
+        : 'Virar'
+  function activate() {
+    if (selectionMode === 'view') setFlipped((current) => !current)
+    else onSelect(game)
   }
   return (
     <div
@@ -54,14 +61,14 @@ export function GameCard({
       data-score={score}
       role="button"
       tabIndex={0}
-      aria-label={`${actions.mode === 'edit' ? 'Editar' : actions.mode === 'trash' ? 'Excluir' : 'Virar'} card: ${title}`}
-      aria-pressed={actions.mode === 'default' ? flipped : undefined}
-      onClick={handleClick}
+      aria-label={`${action} card: ${title}`}
+      aria-pressed={selectionMode === 'view' ? flipped : undefined}
+      onClick={activate}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget || event.repeat) return
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault()
-          handleClick()
+          activate()
         }
       }}
     >
@@ -77,20 +84,24 @@ export function GameCard({
             id="frenteCard"
           >
             <div className="relative">
-              <div className="min-w-[85px] m-0 rounded flex justify-center items-center absolute -rotate-30 select-none top-1 -left-3">
+              <div className="min-w-[85px] m-0 rounded flex justify-center items-center card-year absolute -rotate-30 select-none top-1 -left-3">
                 <span
-                  className={`text-${textColor} text-2xl leading-none font-silkscreen text-ultra-strong drop-shadow-xl/80`}
+                  className={`text-${textColor} text-2xl leading-none font-silkscreen`}
                 >
                   {year}!
                 </span>
               </div>
               <div className="w-full px-5 py-3">
                 <div className="border-2 rounded">
-                  <div className="aspect-video flex justify-center">
+                  <div className="card-cover aspect-video flex justify-center">
                     <img
                       src={imglink || undefined}
                       alt=""
                       className={`aspect-video border border-white rounded ${imgclasses}`}
+                    />
+                    <CardBadges
+                      contentKind={game.contentKind}
+                      earlyAccess={game.earlyAccess}
                     />
                   </div>
                 </div>
@@ -146,10 +157,10 @@ export function GameCard({
             >
               {title}
             </h1>
-            <div className="w-full flex-1 bg-black/25 border border-black rounded overflow-y-scroll">
-              <h1 className="font-pixelify-sans p-2 opacity-90 select-none">
+            <div className="card-description w-full flex-1 bg-black/25 border border-black rounded">
+              <p className="font-pixelify-sans p-2 opacity-90 select-none">
                 {desc}
-              </h1>
+              </p>
             </div>
             <div className="flex flex-row items-end justify-between w-full min-h-[20%]">
               <div className="bg-black/10 rounded px-2">

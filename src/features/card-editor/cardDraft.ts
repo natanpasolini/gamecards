@@ -1,4 +1,4 @@
-import type { LibraryGame } from '../library/types/library'
+import type { CardContentKind, LibraryGame } from '../library/types/library'
 
 export type CardDraft = {
   title: string
@@ -12,6 +12,8 @@ export type CardDraft = {
   imgPos: string
   color: string
   desc: string
+  contentKind: CardContentKind | ''
+  earlyAccess: boolean
 }
 
 export type CardValues = Omit<LibraryGame, 'uid'>
@@ -51,6 +53,11 @@ export function createDraft(game?: LibraryGame): CardDraft {
     imgPos: game?.imgstyle[1] ?? '',
     color: game ? rgbToHex(game.background) : '#000000',
     desc: game?.desc ?? '',
+    contentKind:
+      game?.contentKind === 'dlc' || game?.contentKind === 'demo'
+        ? game.contentKind
+        : '',
+    earlyAccess: game?.earlyAccess === true,
   }
 }
 
@@ -73,5 +80,7 @@ export function toCardValues(draft: CardDraft, editing: boolean): CardValues {
     ],
     background: hexToRgb(draft.color),
     desc: draft.desc,
+    contentKind: draft.contentKind || undefined,
+    earlyAccess: draft.earlyAccess || undefined,
   }
 }

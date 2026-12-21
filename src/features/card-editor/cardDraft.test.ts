@@ -44,3 +44,23 @@ it('loads older numeric fields and preserves the image and color settings on edi
     imgstyle: ['object-cover', 'object-right'],
   })
 })
+
+it('restores badge choices and can clear them when editing an existing card', () => {
+  const saved = toCardValues(
+    { ...createDraft(), contentKind: 'dlc', earlyAccess: true },
+    false,
+  )
+  expect(saved).toMatchObject({ contentKind: 'dlc', earlyAccess: true })
+  const draft = createDraft({ ...saved, uid: 42 })
+  expect(draft).toMatchObject({ contentKind: 'dlc', earlyAccess: true })
+  const cleared = toCardValues(
+    { ...draft, contentKind: '', earlyAccess: false },
+    true,
+  )
+  expect(
+    JSON.parse(JSON.stringify({ ...saved, ...cleared })),
+  ).not.toHaveProperty('contentKind')
+  expect(
+    JSON.parse(JSON.stringify({ ...saved, ...cleared })),
+  ).not.toHaveProperty('earlyAccess')
+})

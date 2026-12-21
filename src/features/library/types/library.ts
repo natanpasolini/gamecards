@@ -1,3 +1,5 @@
+export type CardContentKind = 'dlc' | 'demo'
+
 export type LibraryGame = {
   uid: number | string
   title: string
@@ -10,12 +12,13 @@ export type LibraryGame = {
   imgstyle: string[]
   background: [number | string, number | string, number | string]
   desc: string
+  contentKind?: CardContentKind
+  earlyAccess?: boolean
 }
 
-export type CardMode = 'default' | 'edit' | 'trash'
+export type CardSelectionMode = 'view' | 'edit' | 'delete'
 
 export type LibraryActions = {
-  mode: CardMode
   create: () => void
   edit: (uid: LibraryGame['uid']) => void
   remove: (uid: LibraryGame['uid']) => void

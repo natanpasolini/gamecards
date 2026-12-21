@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { CardForm } from './features/card-editor/components/CardForm'
 import type { CardValues } from './features/card-editor/cardDraft'
 import { UserGuide } from './features/help/UserGuide'
@@ -11,7 +11,7 @@ import {
   persistPresets,
   type SavedLibrary,
 } from './features/library/services/legacyStorage'
-import type { CardMode, LibraryGame } from './features/library/types/library'
+import type { LibraryGame } from './features/library/types/library'
 import type { PresetBackup } from './features/library/types/legacy'
 import { Footer } from './features/navigation/Footer'
 import { MobileMenu } from './features/navigation/MobileMenu'
@@ -23,12 +23,6 @@ import {
   type PageSize,
 } from './features/settings/pageSize'
 
-const cursors: Record<CardMode, string> = {
-  default: 'default',
-  edit: "url('./src/assets/cursor-edit.svg') 0 32, crosshair",
-  trash: "url('./src/assets/cursor-trash.svg') 0 0, crosshair",
-}
-
 export function App({ saved }: { saved: SavedLibrary | null }) {
   const [storedGames, setGames] = useState(saved?.games ?? null)
   const games = storedGames ?? []
@@ -36,21 +30,12 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
     () => saved?.presets ?? { default: '#542989' },
   )
   const [pageSize, setPageSize] = useState(readPageSize)
-  const [mode, setMode] = useState<CardMode>('default')
   const [libraryRevision, setLibraryRevision] = useState(0)
   const [form, setForm] = useState<{ game?: LibraryGame } | null>(null)
   const guide = useRef<HTMLDialogElement>(null)
   const settings = useRef<HTMLDialogElement>(null)
 
-  useEffect(() => {
-    document.body.style.cursor = cursors[mode]
-    return () => {
-      document.body.style.cursor = ''
-    }
-  }, [mode])
-
   function openCardForm(game?: LibraryGame) {
-    setMode('default')
     setForm({ game })
   }
 
@@ -110,7 +95,6 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
         pageSize={pageSize}
         refreshed={Boolean(storedGames || libraryRevision)}
         actions={{
-          mode,
           create,
           edit: (uid) => {
             const game = games.find(
@@ -129,15 +113,8 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
         renderToolbar={(filters) => (
           <Toolbar
             filters={filters}
-            mode={mode}
-            create={create}
             openGuide={openGuide}
             openSettings={openSettings}
-            toggleMode={(selected) =>
-              setMode((current) =>
-                current === selected ? 'default' : selected,
-              )
-            }
           />
         )}
       />

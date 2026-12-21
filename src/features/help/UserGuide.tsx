@@ -38,8 +38,9 @@ export function UserGuide({
         <span className="w-full h-[2px] rounded-full bg-neutral-500"></span>
         <div className="flex flex-col gap-4 overflow-y-scroll outline-none">
           <p className="font-pixelify-sans text-md">
-            A toolbar é sua amiga! nela você encontrará as funções de card
-            (criar, deletar e editar), os filtros e as configurações!
+            Use Novo jogo na biblioteca para criar um card. Para editar ou
+            excluir, escolha o botão correspondente e selecione um card. Os
+            filtros e as configurações ficam na barra de ferramentas.
           </p>
           <img src={guideGif} alt="Demonstração do criador de cards" />
           <p className="font-pixelify-sans text-md">

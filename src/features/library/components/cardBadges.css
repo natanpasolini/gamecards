@@ -1,0 +1,56 @@
+.card-cover {
+  position: relative;
+}
+
+.card-badges {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  left: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  pointer-events: none;
+}
+
+.card-badge {
+  white-space: nowrap;
+  padding: 3px 5px;
+  border: 1px solid var(--badge-edge);
+  border-radius: 3px;
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    var(--badge-light),
+    var(--badge-dark) 76%
+  );
+  color: var(--badge-ink);
+  font-size: 0.625rem;
+  line-height: 1.15;
+  text-shadow: 1px 1px 1px #130e18;
+  box-shadow:
+    inset 0 1px #ffffff40,
+    inset 0 -1px #0008,
+    0 2px 5px #120a1cbb;
+}
+
+.card-badge[data-kind='dlc'] {
+  --badge-edge: #c894ee;
+  --badge-light: #8446b6;
+  --badge-dark: #361e53;
+  --badge-ink: #fff1ff;
+}
+
+.card-badge[data-kind='demo'] {
+  --badge-edge: #a5cb49;
+  --badge-light: #698432;
+  --badge-dark: #34471b;
+  --badge-ink: #f5ffd3;
+}
+
+.card-badge[data-kind='early'] {
+  --badge-edge: #75bedf;
+  --badge-light: #4a8aab;
+  --badge-dark: #244d67;
+  --badge-ink: #edfaff;
+}

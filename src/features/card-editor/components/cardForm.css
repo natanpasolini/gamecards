@@ -1,0 +1,197 @@
+.card-form-box {
+  position: relative;
+  max-height: 90dvh;
+  width: min(850px, calc(100vw - 24px));
+  overflow: auto;
+  padding: 16px;
+}
+
+.card-form-layout {
+  display: grid;
+  gap: 16px;
+}
+
+.card-form-fields,
+.card-form-preview {
+  min-width: 0;
+}
+
+.card-preview-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.card-preview-frame #versoCreator {
+  min-height: 260px;
+}
+
+@media (min-width: 768px) {
+  .card-form-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .card-form-preview {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .card-form-fields {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+.card-form-segments {
+  display: flex;
+  max-width: 100%;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #665273;
+  border-radius: 5px;
+  background: #211a29;
+}
+
+.card-form-segments button {
+  flex: 1 1 auto;
+  min-height: 40px;
+  min-width: 0;
+  padding: 5px clamp(5px, 1.3vw, 12px);
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: #f3eaf8;
+  font:
+    0.75rem/1.2 Silkscreen,
+    monospace;
+  cursor: pointer;
+}
+
+.card-form-section-picker button {
+  flex-basis: 0;
+}
+
+.card-form-segments button:not([aria-pressed='true']):hover {
+  background: #382941;
+}
+
+.card-form-segments button[aria-pressed='true'],
+.card-form-box .card-form-submit {
+  border-color: #b587d1;
+  background: linear-gradient(#603b7e, #3b244e);
+  color: #fff0fc;
+  box-shadow: inset 0 1px #ede0ff45;
+}
+
+.card-form-box .card-form-submit {
+  min-height: 42px;
+  padding-inline: 13px;
+}
+
+.card-form-section:not([hidden]),
+.card-form-classification {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.card-form-section[hidden] {
+  display: none;
+}
+
+.card-form-classification label,
+.card-form-text-field {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+.card-form-text-field {
+  flex: 1 1 0;
+}
+
+.card-form-text-field input,
+.card-form-text-field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.card-form-classification select {
+  border: 1px solid #65576d;
+  border-radius: 4px;
+  padding: 5px 7px;
+  background: #1f1c22;
+  color-scheme: dark;
+}
+
+.card-form-classification .card-form-early-access {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #584762;
+  border-radius: 4px;
+  background: #211b29;
+  font:
+    0.6875rem Silkscreen,
+    monospace;
+  cursor: pointer;
+}
+
+.card-form-early-access input {
+  appearance: none;
+  position: relative;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 22px;
+  border: 1px solid #82728c;
+  border-radius: 4px;
+  background: #302738;
+  cursor: pointer;
+}
+
+.card-form-early-access input::before {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #a996b3;
+  border-radius: 2px;
+  background: #685773;
+  content: '';
+}
+
+.card-form-early-access input:checked {
+  border-color: #75bedf;
+  background: linear-gradient(#4a8aab, #244d67);
+}
+
+.card-form-early-access input:checked::before {
+  transform: translateX(17px);
+  border-color: #e0f7ff;
+  background: #e0f7ff;
+}
+
+.card-form-box
+  :is(
+    .card-form-segments button,
+    .card-form-text-field input,
+    .card-form-text-field select,
+    .card-form-early-access input
+  ):focus-visible {
+  outline: 2px solid #e5c9ff;
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .card-form-segments button,
+  .card-form-box .card-form-submit {
+    min-height: 44px;
+  }
+}

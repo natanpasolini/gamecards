@@ -1,3 +1,22 @@
 @import 'tailwindcss/theme.css' layer(theme) prefix(gc);
 @import 'tailwindcss/utilities.css' layer(utilities) prefix(gc) source(none);
 @source "../features";
+/* The card and its preview share the same description overflow behavior. */
+.card-description {
+  min-height: 0;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.card-year {
+  z-index: 4;
+  pointer-events: none;
+  -webkit-text-stroke: 3px #151019;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 2px #000,
+    0 3px 6px #000d;
+}

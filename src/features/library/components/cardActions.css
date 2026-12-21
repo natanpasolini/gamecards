@@ -1,0 +1,101 @@
+.library-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: min(100%, 1300px);
+  padding-inline: 16px;
+}
+
+.library-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.library-actions .btn {
+  min-height: 36px;
+  padding-inline: 9px;
+  font-size: 0.75rem;
+}
+
+.library-actions .library-action-icon {
+  width: 36px;
+  padding-inline: 0;
+  font-size: 1rem;
+  color: var(--action-ink);
+  background: radial-gradient(
+    circle,
+    var(--action-center) 0%,
+    var(--action-end) 100%
+  );
+  border-color: var(--action-edge);
+}
+
+.library-action-icon[data-action='edit'] {
+  --action-center: rgb(48 112 155 / 70%);
+  --action-end: rgb(20 44 69 / 70%);
+  --action-edge: #5185aa;
+  --action-ink: #e5f6ff;
+  --action-hover: rgb(60 136 183 / 80%);
+}
+
+.library-action-icon[data-action='delete'] {
+  --action-center: rgb(151 43 64 / 70%);
+  --action-end: rgb(77 22 37 / 70%);
+  --action-edge: #b05065;
+  --action-ink: #fff1f3;
+  --action-hover: rgb(186 56 80 / 80%);
+}
+
+.library-actions .library-action-icon:not(:disabled):hover {
+  --action-center: var(--action-hover);
+}
+
+.library-actions .library-action-icon[aria-pressed='true'] {
+  outline: 2px solid var(--action-edge);
+  outline-offset: 2px;
+}
+
+.library-actions .library-action-icon:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.library-actions .library-action-icon:disabled {
+  opacity: 0.45;
+}
+
+.library-selection-hint {
+  flex: 0 0 100%;
+  color: #e5c9ff;
+}
+
+.library-selection-hint:empty {
+  margin-top: -8px;
+}
+
+body:has(#gamelist[data-selection-mode='edit']),
+#gamelist[data-selection-mode='edit'] [data-uid] {
+  cursor:
+    url('../../../assets/cursor-edit.svg') 0 32,
+    crosshair;
+}
+
+body:has(#gamelist[data-selection-mode='delete']),
+#gamelist[data-selection-mode='delete'] [data-uid] {
+  cursor:
+    url('../../../assets/cursor-trash.svg') 0 0,
+    crosshair;
+}
+
+@media (pointer: coarse) {
+  .library-actions .btn {
+    min-height: 44px;
+  }
+
+  .library-actions .library-action-icon {
+    width: 44px;
+  }
+}

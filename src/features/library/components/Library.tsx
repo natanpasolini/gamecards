@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
-import type { LibraryActions, LibraryGame } from '../types/library'
+import type {
+  CardSelectionMode,
+  LibraryActions,
+  LibraryGame,
+} from '../types/library'
 import { getLibraryPage } from '../utils/getLibraryPage'
 import { GameCard } from './GameCard'
 import { NewGameCard } from './NewGameCard'
+import './cardActions.css'
 
 const pageClass =
   'rounded-full w-[12px] h-[12px] bg-neutral-700 transition duration-300 cursor-pointer hover:bg-neutral-600'
@@ -64,6 +69,7 @@ export function Library({
   const [year, setYear] = useState('')
   const [score, setScore] = useState('')
   const [page, setPage] = useState(1)
+  const [selectionMode, setSelectionMode] = useState<CardSelectionMode>('view')
   const years = [...new Set(games.map((game) => String(game.year)))].sort(
     (a, b) => Number(b) - Number(a),
   )
@@ -116,6 +122,7 @@ export function Library({
             change={(value) => {
               setYear(value)
               setPage(1)
+              setSelectionMode('view')
             }}
           />
           <LibraryFilter
@@ -127,6 +134,7 @@ export function Library({
             change={(value) => {
               setScore(value)
               setPage(1)
+              setSelectionMode('view')
             }}
           />
         </>,
@@ -134,18 +142,95 @@ export function Library({
       <section
         className="flex flex-col w-full gap-8 justify-start items-center py-10 bg-stone-900"
         style={{ minHeight: '100vh' }}
+        onKeyDown={(event) => {
+          if (event.key === 'Escape' && selectionMode !== 'view')
+            setSelectionMode('view')
+        }}
       >
+        <div className="library-heading">
+          <h2 className="font-silkscreen">Biblioteca</h2>
+          <div
+            className="library-actions font-silkscreen"
+            role="group"
+            aria-label="Ações da biblioteca"
+          >
+            <button
+              type="button"
+              className="btn library-action-icon"
+              data-action="delete"
+              aria-label="Excluir cards"
+              title="Excluir cards"
+              disabled={!result.games.length}
+              aria-pressed={selectionMode === 'delete'}
+              onClick={() =>
+                setSelectionMode((current) =>
+                  current === 'delete' ? 'view' : 'delete',
+                )
+              }
+            >
+              <i className="hn hn-trash-solid" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="btn library-action-icon"
+              data-action="edit"
+              aria-label="Editar cards"
+              title="Editar cards"
+              disabled={!result.games.length}
+              aria-pressed={selectionMode === 'edit'}
+              onClick={() =>
+                setSelectionMode((current) =>
+                  current === 'edit' ? 'view' : 'edit',
+                )
+              }
+            >
+              <i className="hn hn-pencil-solid" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="btn gamecard-bg-basic gamecard-border-basic"
+              onClick={() => {
+                setSelectionMode('view')
+                actions.create()
+              }}
+            >
+              <span aria-hidden="true">+</span> Novo jogo
+            </button>
+          </div>
+          <p
+            className="library-selection-hint font-pixelify-sans"
+            role="status"
+          >
+            {selectionMode === 'edit' && 'Selecione o card que quer editar.'}
+            {selectionMode === 'delete' && 'Selecione o card que quer excluir.'}
+          </p>
+        </div>
         <div
           ref={grid}
           className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 w-full max-w-[1300px] justify-items-center"
           id="gamelist"
+          data-selection-mode={selectionMode}
         >
           {games.length === 0 && <NewGameCard onCreate={actions.create} />}
           {result.games.map((game, index) => (
             <GameCard
               key={JSON.stringify([year, score, page, game.uid, index])}
               game={game}
-              actions={actions}
+              selectionMode={selectionMode}
+              onSelect={(selected) => {
+                if (selectionMode === 'edit') {
+                  setSelectionMode('view')
+                  actions.edit(selected.uid)
+                } else if (
+                  selectionMode === 'delete' &&
+                  window.confirm(
+                    `Excluir o card “${selected.title}” da biblioteca?`,
+                  )
+                ) {
+                  setSelectionMode('view')
+                  actions.remove(selected.uid)
+                }
+              }}
             />
           ))}
         </div>
