@@ -1,3 +1,4 @@
+import { cardCreationDate, isCardDate } from '../../library/utils/cardDate'
 import { SteamGridDbLogo } from './SteamGridDbLogo'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
@@ -40,6 +41,7 @@ export function CardForm({
   storePreset,
 }: Props) {
   const editing = game !== undefined
+  const creationDate = game ? cardCreationDate(game.uid) : ''
   const dialog = useRef<HTMLDialogElement>(null)
   const [draft, setDraft] = useState(() => createDraft(game))
   const [presets, setPresets] = useState(initialPresets)
@@ -57,7 +59,8 @@ export function CardForm({
 
   function update<K extends keyof CardDraft>(key: K, value: CardDraft[K]) {
     setDraft((current) => ({ ...current, [key]: value }))
-    if (key === 'status' || key === 'completedManually') return
+    if (key === 'status' || key === 'completedManually' || key === 'cardDate')
+      return
     setChanged(true)
     if (key !== 'color') setBack(key === 'desc')
   }
@@ -123,7 +126,15 @@ export function CardForm({
       window.alert('Maximo de conquistas menor que o alcançado!')
       return
     }
-    save(toCardValues(draft, editing))
+    save(
+      toCardValues(
+        {
+          ...draft,
+          cardDate: draft.cardDate === creationDate ? '' : draft.cardDate,
+        },
+        editing,
+      ),
+    )
     close()
   }
   return (
@@ -255,6 +266,19 @@ export function CardForm({
                         <option value="D">D</option>
                       </select>
                     </label>
+                    {editing && (
+                      <label className="card-form-text-field">
+                        Data do card
+                        <input
+                          type="date"
+                          aria-describedby="card-date-help"
+                          {...field('cardDate')}
+                        />
+                        <small id="card-date-help">
+                          Por padrão, usa a data em que o card foi criado.
+                        </small>
+                      </label>
+                    )}
                   </div>
                   <div className="card-form-group">
                     <label htmlFor="inputGameDesc" className="font-silkscreen">
@@ -522,7 +546,14 @@ export function CardForm({
                     </button>
                   </div>
                 </div>
-                <CardPreview draft={draft} back={back} changed={changed} />
+                <CardPreview
+                  draft={draft}
+                  back={back}
+                  changed={changed}
+                  cardDate={
+                    isCardDate(draft.cardDate) ? draft.cardDate : creationDate
+                  }
+                />
               </section>
             </div>
             <div className="card-form-footer">

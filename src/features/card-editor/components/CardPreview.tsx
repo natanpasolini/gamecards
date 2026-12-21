@@ -1,13 +1,16 @@
+import { formatCardDate } from '../../library/utils/cardDate'
 import { CardBadges } from '../../library/components/CardBadges'
 import { cardBackground, type CardDraft } from '../cardDraft'
 export function CardPreview({
   draft,
   back,
   changed,
+  cardDate,
 }: {
   draft: CardDraft
   back: boolean
   changed: boolean
+  cardDate: string
 }) {
   const imageStyle = draft.imgStyle || 'object-fill'
   const imagePosition = draft.imgPos || 'object-center'
@@ -115,6 +118,14 @@ export function CardPreview({
               {draft.desc}
             </p>
           </div>
+          {cardDate && (
+            <time
+              dateTime={cardDate}
+              className="self-start mt-2 px-2 rounded bg-black/10 font-silkscreen opacity-50"
+            >
+              {formatCardDate(cardDate)}
+            </time>
+          )}
         </div>
       </figure>
       <div></div>

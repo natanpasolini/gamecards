@@ -16,6 +16,7 @@ export function isGameStatus(value: unknown): value is GameStatus {
 
 export type LibraryGame = {
   uid: number | string
+  cardDate?: string
   title: string
   year: number | string
   achievements: number | string

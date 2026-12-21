@@ -1,3 +1,4 @@
+import { cardCreationDate, isCardDate } from '../library/utils/cardDate'
 import {
   isGameStatus,
   type CardContentKind,
@@ -6,6 +7,7 @@ import {
 } from '../library/types/library'
 
 export type CardDraft = {
+  cardDate: string
   title: string
   year: string
   achievements: string
@@ -49,6 +51,11 @@ export function cardBackground(color: string) {
 
 export function createDraft(game?: LibraryGame): CardDraft {
   return {
+    cardDate: game
+      ? isCardDate(game.cardDate)
+        ? game.cardDate
+        : cardCreationDate(game.uid)
+      : '',
     title: game?.title ?? '',
     year: String(game?.year ?? ''),
     achievements: String(game?.achievements ?? ''),
@@ -72,6 +79,8 @@ export function createDraft(game?: LibraryGame): CardDraft {
 
 export function toCardValues(draft: CardDraft, editing: boolean): CardValues {
   return {
+    cardDate:
+      editing && isCardDate(draft.cardDate) ? draft.cardDate : undefined,
     title: draft.title,
     year: draft.year,
     achievements: editing

@@ -82,3 +82,25 @@ it('round-trips optional progress through backups and clears manual completion w
   ).toBeUndefined()
   expect(createDraft()).toMatchObject({ status: '', completedManually: false })
 })
+
+it('uses the creation date for older cards and restores it when a custom date is cleared', () => {
+  const uid = String(new Date(2024, 1, 29, 12).getTime())
+  const original = { ...toCardValues(createDraft(), false), uid }
+  expect(createDraft(original).cardDate).toBe('2024-02-29')
+
+  const edited = toCardValues(
+    { ...createDraft(original), cardDate: '2025-03-01' },
+    true,
+  )
+  const [restored] = normalizeBackup(
+    parseGameBackup(JSON.stringify([{ ...original, ...edited }])),
+  )
+  expect(restored.uid).toBe(uid)
+  expect(createDraft(restored).cardDate).toBe('2025-03-01')
+
+  const cleared = toCardValues({ ...createDraft(restored), cardDate: '' }, true)
+  expect(createDraft({ ...restored, ...cleared }).cardDate).toBe('2024-02-29')
+  expect(createDraft({ ...restored, cardDate: '2025-02-29' }).cardDate).toBe(
+    '2024-02-29',
+  )
+})

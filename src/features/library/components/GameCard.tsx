@@ -1,3 +1,4 @@
+import { cardCreationDate, formatCardDate, isCardDate } from '../utils/cardDate'
 import { CardBadges } from './CardBadges'
 import { useState } from 'react'
 import type { CardSelectionMode, LibraryGame } from '../types/library'
@@ -41,7 +42,9 @@ export function GameCard({
     background: `radial-gradient(circle,rgba(${r}, ${g}, ${b}, 0.7) 0%, rgba(${Math.round(r * 0.4)}, ${Math.round(g * 0.4)}, ${Math.round(b * 0.4)}, 0.7) 100%)`,
     borderColor: `rgb(${r},${g},${b})`,
   }
-  const dataFormatada = new Date(uid).toLocaleDateString('pt-BR')
+  const dataFormatada = formatCardDate(
+    isCardDate(game.cardDate) ? game.cardDate : cardCreationDate(uid),
+  )
   const action =
     selectionMode === 'edit'
       ? 'Editar'

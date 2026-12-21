@@ -1,3 +1,4 @@
+import { isCardDate } from '../utils/cardDate'
 import { parseGameBackup, parsePresetBackup } from './backupFormat'
 import type { GameBackup, LegacyStorage, PresetBackup } from '../types/legacy'
 import { isGameStatus, type LibraryGame } from '../types/library'
@@ -55,7 +56,7 @@ export function normalizeBackup(games: readonly GameBackup[]): LibraryGame[] {
   const used = new Set(games.map(({ uid }) => String(uid)))
   const seen = new Set<string>()
   let next = Date.now()
-  return games.map(({ status, completedManually, ...game }) => {
+  return games.map(({ status, completedManually, cardDate, ...game }) => {
     let uid = game.uid
     if (uid == null || uid === '' || seen.has(String(uid))) {
       while (used.has(String(next))) next++
@@ -64,6 +65,7 @@ export function normalizeBackup(games: readonly GameBackup[]): LibraryGame[] {
     seen.add(String(uid))
     return {
       ...game,
+      ...(isCardDate(cardDate) && { cardDate }),
       ...(isGameStatus(status) && { status }),
       ...(completedManually === true && { completedManually }),
       uid,
