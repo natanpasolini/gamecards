@@ -79,9 +79,10 @@ export function CardForm({
     setPresets((current) => ({ ...current, [presetName]: draft.color }))
     setSelectedPreset('')
   }
-  function loadPreset() {
-    if (Object.hasOwn(presets, selectedPreset)) {
-      const color = presets[selectedPreset]
+  function loadPreset(name: string) {
+    setSelectedPreset(name)
+    if (Object.hasOwn(presets, name)) {
+      const color = presets[name]
       if (/^#[0-9a-f]{6}$/i.test(color)) update('color', color)
     }
   }
@@ -136,14 +137,14 @@ export function CardForm({
             </div>
             <span className="w-full h-[2px] bg-neutral-500 rounded-full"></span>
           </div>
-          <div className="card-form-layout">
-            <div className="card-form-fields">
-              <form
-                className="flex flex-col gap-4"
-                id={editing ? 'cardEditor' : 'cardCreator'}
-                noValidate
-                onSubmit={submit}
-              >
+          <form
+            className="card-form"
+            id={editing ? 'cardEditor' : 'cardCreator'}
+            noValidate
+            onSubmit={submit}
+          >
+            <div className="card-form-layout">
+              <div className="card-form-fields">
                 <div
                   className="card-form-segments card-form-section-picker"
                   role="group"
@@ -167,35 +168,36 @@ export function CardForm({
                   className="card-form-section"
                   aria-label="Jogo"
                 >
-                  <div className="flex flex-row gap-4 rounded w-full">
+                  <div className="card-form-group">
+                    <h3 className="font-silkscreen">Dados do jogo</h3>
+                    <div className="card-form-pair">
+                      <label className="card-form-text-field">
+                        Título
+                        <input
+                          type="text"
+                          required
+                          placeholder="TITULO"
+                          id="inputGameTitle"
+                          {...field('title')}
+                          className="font-silkscreen text-white"
+                        />
+                      </label>
+                      <label className="card-form-text-field">
+                        Ano
+                        <input
+                          type="number"
+                          required
+                          min="1900"
+                          max="2099"
+                          onBlur={() => clamp('year', 1900, 2099)}
+                          placeholder="ANO"
+                          id="inputGameYear"
+                          {...field('year')}
+                          className="font-silkscreen text-white"
+                        />
+                      </label>
+                    </div>
                     <label className="card-form-text-field">
-                      Título
-                      <input
-                        type="text"
-                        required
-                        placeholder="TITULO"
-                        id="inputGameTitle"
-                        {...field('title')}
-                        className="min-w-0 border-b border-white font-silkscreen text-white outline-none"
-                      />
-                    </label>
-                    <label className="card-form-text-field">
-                      Ano
-                      <input
-                        type="number"
-                        required
-                        min="1900"
-                        max="2099"
-                        onBlur={() => clamp('year', 1900, 2099)}
-                        placeholder="ANO"
-                        id="inputGameYear"
-                        {...field('year')}
-                        className="min-w-0 border-b border-white font-silkscreen text-white outline-none"
-                      />
-                    </label>
-                  </div>
-                  <div className="card-form-classification font-pixelify-sans">
-                    <label>
                       Tipo de conteúdo
                       <select
                         value={draft.contentKind}
@@ -224,21 +226,16 @@ export function CardForm({
                       />
                     </label>
                   </div>
-                  <div className="flex flex-col w-full">
-                    <label
-                      htmlFor="inputGameDesc"
-                      className="font-pixelify-sans"
-                    >
+                  <div className="card-form-group">
+                    <label htmlFor="inputGameDesc" className="font-silkscreen">
                       Descrição do verso
                     </label>
-                    <div className="flex flex-row gap-4 w-full">
-                      <textarea
-                        placeholder="Descrição no verso do card"
-                        id="inputGameDesc"
-                        {...field('desc')}
-                        className="min-w-0 w-full h-[100px] border border-white rounded-lg p-1 font-pixelify-sans text-white resize-none outline-none"
-                      ></textarea>
-                    </div>
+                    <textarea
+                      className="card-form-description font-pixelify-sans"
+                      placeholder="Descrição no verso do card"
+                      id="inputGameDesc"
+                      {...field('desc')}
+                    />
                   </div>
                 </section>
                 <section
@@ -247,9 +244,9 @@ export function CardForm({
                   className="card-form-section"
                   aria-label="Avaliação"
                 >
-                  <div className="flex flex-col w-full">
-                    <h1 className="text-white font-silkscreen">CONQUISTAS</h1>
-                    <div className="flex flex-row gap-4 w-full">
+                  <div className="card-form-group">
+                    <h3 className="font-silkscreen">CONQUISTAS</h3>
+                    <div className="card-form-pair">
                       <label className="card-form-text-field">
                         Alcançadas
                         <input
@@ -272,9 +269,9 @@ export function CardForm({
                       </label>
                     </div>
                   </div>
-                  <div className="flex flex-col w-full">
-                    <h1 className="text-white font-silkscreen">HORAS & NOTA</h1>
-                    <div className="flex flex-row gap-4 w-full">
+                  <div className="card-form-group">
+                    <h3 className="font-silkscreen">HORAS & NOTA</h3>
+                    <div className="card-form-pair">
                       <label className="card-form-text-field">
                         Horas jogadas
                         <input
@@ -295,7 +292,7 @@ export function CardForm({
                         <select
                           id="inputGameScore"
                           {...field('score')}
-                          className="peer z-1 pl-2 border rounded border-white appearance-none bg-transparent outline-none cursor-pointer w-full h-full font-silkscreen"
+                          className="font-silkscreen"
                         >
                           <option value="N/A" disabled>
                             NOTA
@@ -318,176 +315,162 @@ export function CardForm({
                   className="card-form-section"
                   aria-label="Aparência"
                 >
-                  <div className="flex flex-col gap-4">
-                    <div className="flex flex-col w-full">
-                      <h2 className="font-silkscreen">Fundo</h2>
-                      <div className="flex flex-row justify-start items-center gap-4 w-full h-[64px]">
+                  <div className="card-form-group">
+                    <div className="card-form-group-heading">
+                      <h3 className="font-silkscreen">Capa</h3>
+                      <button
+                        type="button"
+                        className="flex flex-row gap-1 justify-center items-center bg-stone-800 rounded-md border border-stone-700 px-1 cursor-pointer hover:scale-105"
+                        onClick={searchSteam}
+                      >
+                        <i
+                          className="hn hn-steam select-none"
+                          aria-hidden="true"
+                        />
+                        <span className="font-silkscreen select-none">
+                          Steam
+                        </span>
+                      </button>
+                    </div>
+                    <label className="card-form-text-field">
+                      Link da imagem ou GIF
+                      <input
+                        type="text"
+                        placeholder="https://"
+                        id="inputGameImg"
+                        {...field('imglink')}
+                      />
+                    </label>
+                    <div className="card-form-pair">
+                      <label className="card-form-text-field">
+                        Enquadramento
+                        <select id="inputGameImgStyle" {...field('imgStyle')}>
+                          <option value="" disabled>
+                            Escolha um estilo
+                          </option>
+                          <option value="object-fill">Preencher</option>
+                          <option value="object-cover">Cobrir</option>
+                          <option value="object-fit">Cortar</option>
+                          <option value="object-contain">Conter</option>
+                        </select>
+                      </label>
+                      {['object-cover', 'object-contain'].includes(
+                        draft.imgStyle,
+                      ) && (
+                        <label className="card-form-text-field">
+                          Posição
+                          <select id="inputGameImgPos" {...field('imgPos')}>
+                            <option value="" disabled>
+                              Escolha uma posição
+                            </option>
+                            <option value="object-left">Esquerda</option>
+                            <option value="object-center">Centro</option>
+                            <option value="object-right">Direita</option>
+                          </select>
+                        </label>
+                      )}
+                    </div>
+                  </div>
+                  <div className="card-form-group">
+                    <h3 className="font-silkscreen">Fundo e presets</h3>
+                    <div className="card-form-color-layout">
+                      <label className="card-form-text-field card-form-color">
+                        Cor
                         <input
                           type="color"
-                          className="min-w-[64px] h-full p-0 m-0 appearance-none bg-transparent cursor-pointer"
                           id="inputGameColor"
                           {...field('color')}
                         />
-                        <div className="flex flex-1 flex-row justify-between gap-4">
-                          <div className="flex flex-col justify-center items-center w-1/2 gap-2 h-full">
+                      </label>
+                      <div className="card-form-preset-fields">
+                        <div className="card-form-inline">
+                          <label className="card-form-text-field">
+                            Nome do preset
                             <input
                               type="text"
-                              placeholder="Nome"
-                              className="w-full flex-1 border-b border-white font-silkscreen text-white outline-none"
+                              placeholder="Ex.: Roxo"
                               id="inputGameColorPresetName"
                               value={presetName}
                               onChange={(event) =>
                                 setPresetName(event.target.value)
                               }
                             />
-                            <button
-                              type="button"
-                              className="text-[10px] gamecard-bg-basic border gamecard-border-basic rounded-md p-2 font-silkscreen duration-200 cursor-pointer hover:bg-white hover:text-black hover:scale-105 active:scale-95"
-                              id="inputGameColorPresetSave"
-                              onClick={savePreset}
+                          </label>
+                          <button
+                            type="button"
+                            className="card-form-action font-silkscreen"
+                            id="inputGameColorPresetSave"
+                            onClick={savePreset}
+                          >
+                            Salvar preset
+                          </button>
+                        </div>
+                        <div className="card-form-inline">
+                          <label className="card-form-text-field">
+                            Presets salvos
+                            <select
+                              id="inputGameColorPresetList"
+                              value={selectedPreset}
+                              onChange={(event) =>
+                                loadPreset(event.target.value)
+                              }
                             >
-                              Salvar
-                            </button>
-                          </div>
-                          <div className="flex flex-col justify-between items-center w-1/2 gap-2 h-full">
-                            <div className="flex flex-1 justify-center items-center w-full relative">
-                              <select
-                                className="peer z-1 pl-2 border rounded border-white appearance-none bg-transparent outline-none cursor-pointer w-full h-full font-silkscreen"
-                                id="inputGameColorPresetList"
-                                value={selectedPreset}
-                                onChange={(event) =>
-                                  setSelectedPreset(event.target.value)
-                                }
-                              >
-                                <option disabled value="">
-                                  PRESETS
+                              <option disabled value="">
+                                Selecione
+                              </option>
+                              {Object.keys(presets).map((name) => (
+                                <option key={name} value={name}>
+                                  {name}
                                 </option>
-                                {Object.keys(presets).map((name) => (
-                                  <option key={name} value={name}>
-                                    {name}
-                                  </option>
-                                ))}
-                              </select>
-                              <i className="hn hn-chevron-up absolute select-none z-0 right-2 text-[12px] peer-focus:rotate-180 transform transition"></i>
-                            </div>
-                            <div className="flex flex-1 justify-center items-center">
-                              <button
-                                type="button"
-                                className="text-[10px] gamecard-bg-basic border gamecard-border-basic rounded-md p-2 font-silkscreen duration-200 cursor-pointer hover:bg-white hover:text-black hover:scale-105 active:scale-95"
-                                onClick={loadPreset}
-                              >
-                                Carregar
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="flex flex-col w-full gap-2">
-                      <div className="flex flex-row gap-2">
-                        <h1 className="text-white font-silkscreen">
-                          IMAGEM OU GIF
-                        </h1>
-                        <div
-                          className="flex flex-row gap-1 justify-center items-center bg-stone-800 rounded-md border border-stone-700 px-1 cursor-pointer hover:scale-105"
-                          onClick={searchSteam}
-                        >
-                          <i className="hn hn-steam select-none"></i>
-                          <p className="font-silkscreen select-none">Steam</p>
-                        </div>
-                      </div>
-                      <div className="flex flex-row gap-4 w-full">
-                        <input
-                          type="text"
-                          placeholder="link"
-                          id="inputGameImg"
-                          {...field('imglink')}
-                          className="min-w-0 flex-1 border-b border-white font-silkscreen text-white outline-none"
-                        />
-                        <div className="flex flex-1 items-center rounded text-white relative min-w-[100px] max-w-[170px] group">
-                          <select
-                            id="inputGameImgStyle"
-                            {...field('imgStyle')}
-                            className="peer z-1 pl-2 border rounded border-white appearance-none bg-transparent outline-none cursor-pointer w-full h-full font-silkscreen"
-                          >
-                            <option value="" disabled>
-                              ESTILO
-                            </option>
-                            <option value="object-fill">PREENCHER</option>
-                            <option value="object-cover">COBRIR</option>
-                            <option value="object-fit">CORTAR</option>
-                            <option value="object-contain">CONTER</option>
-                          </select>
-                          <i className="hn hn-chevron-up absolute select-none z-0 right-3 text-[12px] peer-focus:rotate-180 transform transition"></i>
-                        </div>
-                        <div
-                          className="flex flex-1 items-center rounded text-white relative min-w-[100px] max-w-[170px] group"
-                          hidden={
-                            !['object-cover', 'object-contain'].includes(
-                              draft.imgStyle,
-                            )
-                          }
-                        >
-                          <select
-                            id="inputGameImgPos"
-                            {...field('imgPos')}
-                            className="peer z-1 pl-2 border rounded border-white appearance-none bg-transparent outline-none cursor-pointer w-full h-full font-silkscreen"
-                          >
-                            <option value="" disabled>
-                              POS
-                            </option>
-                            <option value="object-left">ESQUERDA</option>
-                            <option value="object-center">CENTRO</option>
-                            <option value="object-right">DIRETA</option>
-                          </select>
-                          <i className="hn hn-chevron-up absolute select-none z-0 right-3 text-[12px] peer-focus:rotate-180 transform transition"></i>
+                              ))}
+                            </select>
+                          </label>
                         </div>
                       </div>
                     </div>
                   </div>
                 </section>
-                <span className="w-full h-[2px] bg-neutral-500 rounded-full"></span>
-                <div className="flex justify-center items-center">
-                  <input
-                    type="submit"
-                    value={editing ? 'Salvar alterações' : 'Criar card'}
-                    className="card-form-submit btn font-silkscreen"
-                  />
-                </div>
-              </form>
-            </div>
-            <section
-              className="card-form-preview"
-              aria-labelledby="card-preview-heading"
-            >
-              <div className="card-preview-controls">
-                <h2 id="card-preview-heading" className="font-silkscreen">
-                  Prévia
-                </h2>
-                <div
-                  className="card-form-segments"
-                  role="group"
-                  aria-label="Lado da prévia"
-                >
-                  <button
-                    type="button"
-                    aria-pressed={!back}
-                    onClick={() => setBack(false)}
-                  >
-                    Frente
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={back}
-                    onClick={() => setBack(true)}
-                  >
-                    Verso
-                  </button>
-                </div>
               </div>
-              <CardPreview draft={draft} back={back} changed={changed} />
-            </section>
-          </div>
+              <section
+                className="card-form-preview"
+                aria-labelledby="card-preview-heading"
+              >
+                <div className="card-preview-controls">
+                  <h2 id="card-preview-heading" className="font-silkscreen">
+                    Prévia
+                  </h2>
+                  <div
+                    className="card-form-segments"
+                    role="group"
+                    aria-label="Lado da prévia"
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={!back}
+                      onClick={() => setBack(false)}
+                    >
+                      Frente
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={back}
+                      onClick={() => setBack(true)}
+                    >
+                      Verso
+                    </button>
+                  </div>
+                </div>
+                <CardPreview draft={draft} back={back} changed={changed} />
+              </section>
+            </div>
+            <div className="card-form-footer">
+              <input
+                type="submit"
+                value={editing ? 'Salvar alterações' : 'Criar card'}
+                className="card-form-submit btn font-silkscreen"
+              />
+            </div>
+          </form>
         </div>
       </dialog>
       {steamQuery && (

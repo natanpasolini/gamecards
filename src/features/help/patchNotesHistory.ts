@@ -28,6 +28,11 @@ export const currentRelease: {
       text: 'Veja quantos registros serão substituídos e exporte seus dados atuais antes de confirmar.',
     },
     {
+      type: 'UPDATE',
+      label: 'Card Creator/Editor',
+      text: 'O card creator/editor compartilham de um só menu e agora possuem opção para jogos em acesso antecipado, dlcs e demos.',
+    },
+    {
       type: 'FEATURE',
       label: 'Recuperação de dados locais',
       text: 'Se o Gamecards encontrar dados inválidos, você pode baixar o conteúdo original e restaurar a parte afetada.',

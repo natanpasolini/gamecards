@@ -14,9 +14,9 @@ export function CardPreview({
   const style = changed ? cardBackground(draft.color) : undefined
   return (
     <div className="card-preview-frame">
-      <figure>
+      <figure className="card-preview-sides" data-back={back}>
         <div
-          className={`${back ? 'hidden' : 'flex'} rounded-xl flex-col py-6 px-4 shadow-md w-full backdrop-blur-md border`}
+          className="card-preview-front flex rounded-xl flex-col py-6 px-4 shadow-md w-full backdrop-blur-md border"
           style={style}
           id="previewcardCard"
         >
@@ -99,7 +99,7 @@ export function CardPreview({
           </div>
         </div>
         <div
-          className="rounded-xl flex flex-col py-6 pb-3 px-4 shadow-md w-full max-h-[400px] backdrop-blur-md border"
+          className="card-preview-back rounded-xl flex flex-col py-6 px-4 shadow-md w-full backdrop-blur-md border"
           id="versoCreator"
           style={style}
           hidden={!back}
@@ -114,14 +114,6 @@ export function CardPreview({
             >
               {draft.desc}
             </p>
-          </div>
-          <div className="flex flex-row items-end justify-between w-full min-h-[20%]">
-            <div className="bg-black/10 rounded px-2">
-              <p className="font-silkscreen text-white opacity-25 text-shadow-[2px_2px_4px_rgba(0,0,0,1)] select-none"></p>
-            </div>
-            <div className="flex flex-col">
-              <p className="font-silkscreen text-white opacity-25 text-shadow-[2px_2px_4px_rgba(0,0,0,1)] select-none"></p>
-            </div>
           </div>
         </div>
       </figure>
