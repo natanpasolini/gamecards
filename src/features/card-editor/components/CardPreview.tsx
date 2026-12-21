@@ -44,6 +44,7 @@ export function CardPreview({
                   <CardBadges
                     contentKind={draft.contentKind}
                     earlyAccess={draft.earlyAccess}
+                    status={draft.status}
                   />
                 </div>
               </div>

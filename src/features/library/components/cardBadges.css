@@ -54,3 +54,55 @@
   --badge-dark: #244d67;
   --badge-ink: #edfaff;
 }
+
+.card-status-corner {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 94px;
+  height: 94px;
+  overflow: hidden;
+  border-top-right-radius: 3px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.card-status-ribbon {
+  position: absolute;
+  top: 18px;
+  right: -39px;
+  display: grid;
+  width: 145px;
+  height: 25px;
+  place-items: center;
+  transform: rotate(45deg);
+  border-block: 1px solid var(--status-edge);
+  background: linear-gradient(
+    90deg,
+    var(--status-dark),
+    var(--status-light),
+    var(--status-dark)
+  );
+  box-shadow: 0 3px 6px #0009;
+  color: var(--status-ink);
+}
+
+.card-status-ribbon[data-status='playing'] {
+  --status-dark: #173b35;
+  --status-light: #317f6b;
+  --status-edge: #83dbbc;
+  --status-ink: #dcfff0;
+}
+
+.card-status-ribbon[data-status='abandoned'] {
+  --status-dark: #42212b;
+  --status-light: #86404c;
+  --status-edge: #de939d;
+  --status-ink: #ffe5e8;
+}
+
+.card-status-ribbon svg {
+  width: 20px;
+  height: 20px;
+  transform: rotate(-45deg);
+  filter: drop-shadow(1px 2px #0007);
+}

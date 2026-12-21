@@ -11,51 +11,16 @@ export const currentRelease: {
   summary: string
   changes: PatchChange[]
 } = {
-  id: '200',
+  id: '201',
   group: 'RELEASE',
-  version: '2.0.0',
+  version: '2.0.1',
   summary:
-    'O Gamecards foi reescrito em React e TypeScript, mantendo o visual da biblioteca e a compatibilidade com os backups anteriores.',
+    'Os cards ganharam indicadores visuais para os status Jogando e Abandonado.',
   changes: [
     {
-      type: 'UPDATE',
-      label: 'Interface',
-      text: 'Diversas interfaces tiveram melhoria visual.',
-    },
-    {
-      type: 'UPDATE',
-      label: 'Importação com confirmação',
-      text: 'Veja quantos registros serão substituídos e exporte seus dados atuais antes de confirmar.',
-    },
-    {
-      type: 'UPDATE',
-      label: 'Card Creator/Editor',
-      text: 'O card creator/editor compartilham de um só menu e agora possuem opção para jogos em acesso antecipado, dlcs e demos. Foi adicionado também status de jogo e alteração de data.',
-    },
-    {
       type: 'FEATURE',
-      label: 'Recuperação de dados locais',
-      text: 'Se o Gamecards encontrar dados inválidos, você pode baixar o conteúdo original e restaurar a parte afetada.',
-    },
-    {
-      type: 'FEATURE',
-      label: 'Menu de Presets',
-      text: 'Novo menu de presets nas configurações, com troca de nome e criação de presets.',
-    },
-    {
-      type: 'FEATURE',
-      label: 'Estatísticas',
-      text: 'Novo menu de estatísticas, que mostra seus jogos mais jogados, jogos por notas e status, horas totais e outros dados.',
-    },
-    {
-      type: 'BUGFIX',
-      label: 'Steam API',
-      text: 'Consertado os erros de conexão ao pesquisar imagem usando a API da steam.',
-    },
-    {
-      type: 'BUGFIX',
-      label: 'Diversos',
-      text: 'Muitos bugs corrigidos.',
+      label: 'Fitas de status',
+      text: 'Uma fita diagonal na capa exibe um controle verde-água para jogos em andamento e uma caveira vermelha para jogos abandonados.',
     },
   ],
 }
@@ -69,7 +34,55 @@ type Patch = {
 }
 
 export const patchNotes: Patch[] = [
-
+  {
+    id: '200',
+    group: 'RELEASE',
+    version: '2.0.0',
+    summary:
+      'O Gamecards foi reescrito em React e TypeScript, mantendo o visual da biblioteca e a compatibilidade com os backups anteriores.',
+    changes: [
+      {
+        type: 'UPDATE',
+        label: 'Interface',
+        text: 'Diversas interfaces tiveram melhoria visual.',
+      },
+      {
+        type: 'UPDATE',
+        label: 'Importação com confirmação',
+        text: 'Veja quantos registros serão substituídos e exporte seus dados atuais antes de confirmar.',
+      },
+      {
+        type: 'UPDATE',
+        label: 'Card Creator/Editor',
+        text: 'O card creator/editor compartilham de um só menu e agora possuem opção para jogos em acesso antecipado, dlcs e demos. Foi adicionado também status de jogo e alteração de data.',
+      },
+      {
+        type: 'FEATURE',
+        label: 'Recuperação de dados locais',
+        text: 'Se o Gamecards encontrar dados inválidos, você pode baixar o conteúdo original e restaurar a parte afetada.',
+      },
+      {
+        type: 'FEATURE',
+        label: 'Menu de Presets',
+        text: 'Novo menu de presets nas configurações, com troca de nome e criação de presets.',
+      },
+      {
+        type: 'FEATURE',
+        label: 'Estatísticas',
+        text: 'Novo menu de estatísticas, que mostra seus jogos mais jogados, jogos por notas e status, horas totais e outros dados.',
+      },
+      {
+        type: 'BUGFIX',
+        label: 'Steam API',
+        text: 'Consertado os erros de conexão ao pesquisar imagem usando a API da steam.',
+      },
+      {
+        type: 'BUGFIX',
+        label: 'Diversos',
+        text: 'Muitos bugs corrigidos.',
+      },
+    ],
+  },
   {
     id: '100',
     group: 'RELEASE',

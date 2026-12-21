@@ -1,7 +1,11 @@
 import { cardCreationDate, formatCardDate, isCardDate } from '../utils/cardDate'
 import { CardBadges } from './CardBadges'
 import { useState } from 'react'
-import type { CardSelectionMode, LibraryGame } from '../types/library'
+import {
+  gameStatuses,
+  type CardSelectionMode,
+  type LibraryGame,
+} from '../types/library'
 
 export function GameCard({
   game,
@@ -65,6 +69,11 @@ export function GameCard({
       role="button"
       tabIndex={0}
       aria-label={`${action} card: ${title}`}
+      aria-description={
+        game.status === 'playing' || game.status === 'abandoned'
+          ? gameStatuses[game.status]
+          : undefined
+      }
       aria-pressed={selectionMode === 'view' ? flipped : undefined}
       onClick={activate}
       onKeyDown={(event) => {
@@ -105,6 +114,7 @@ export function GameCard({
                     <CardBadges
                       contentKind={game.contentKind}
                       earlyAccess={game.earlyAccess}
+                      status={game.status}
                     />
                   </div>
                 </div>
