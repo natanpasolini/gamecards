@@ -1,0 +1,9 @@
+name = "gamecards-steamgriddb"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+
+[vars]
+GAMECARDS_ORIGIN = "https://natanpasolini.github.io"
+
+[observability]
+enabled = false

@@ -1,3 +1,5 @@
+import { SteamGridDbLogo } from '../../steamgriddb/SteamGridDbLogo'
+import { SteamGridDbPicker } from '../../steamgriddb/SteamGridDbPicker'
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { ChangeEvent, FormEvent } from 'react'
 import { CardPreview } from './CardPreview'
@@ -25,6 +27,7 @@ type FormSection = (typeof sections)[number]['id']
 
 type Props = {
   game?: LibraryGame
+  steamGridDbKey: string
   initialPresets: Record<string, string>
   close: () => void
   save: (values: CardValues) => void
@@ -33,6 +36,7 @@ type Props = {
 
 export function CardForm({
   game,
+  steamGridDbKey,
   initialPresets,
   close,
   save,
@@ -48,6 +52,7 @@ export function CardForm({
   const [back, setBack] = useState(false)
   const [changed, setChanged] = useState(editing)
   const [steamQuery, setSteamQuery] = useState('')
+  const [gridPickerOpen, setGridPickerOpen] = useState(false)
 
   useLayoutEffect(() => {
     const element = dialog.current
@@ -367,19 +372,29 @@ export function CardForm({
                   <div className="card-form-group">
                     <div className="card-form-group-heading">
                       <h3 className="font-silkscreen">Capa</h3>
-                      <button
-                        type="button"
-                        className="flex flex-row gap-1 justify-center items-center bg-stone-800 rounded-md border border-stone-700 px-1 cursor-pointer hover:scale-105"
-                        onClick={searchSteam}
-                      >
-                        <i
-                          className="hn hn-steam select-none"
-                          aria-hidden="true"
-                        />
-                        <span className="font-silkscreen select-none">
-                          Steam
-                        </span>
-                      </button>
+                      <div className="steamgriddb-actions">
+                        <button
+                          type="button"
+                          className="flex flex-row gap-1 justify-center items-center bg-stone-800 rounded-md border border-stone-700 px-1 cursor-pointer hover:scale-105"
+                          onClick={searchSteam}
+                        >
+                          <i
+                            className="hn hn-steam select-none"
+                            aria-hidden="true"
+                          />
+                          <span className="font-silkscreen select-none">
+                            Steam
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="steamgriddb-cover-button font-silkscreen select-none"
+                          onClick={() => setGridPickerOpen(true)}
+                        >
+                          <SteamGridDbLogo />
+                          SteamGridDB
+                        </button>
+                      </div>
                     </div>
                     <label className="card-form-text-field">
                       Link da imagem ou GIF
@@ -522,6 +537,17 @@ export function CardForm({
           </form>
         </div>
       </dialog>
+      {gridPickerOpen && (
+        <SteamGridDbPicker
+          apiKey={steamGridDbKey}
+          query={draft.title}
+          close={() => setGridPickerOpen(false)}
+          select={(url) => {
+            update('imglink', url)
+            setGridPickerOpen(false)
+          }}
+        />
+      )}
       {steamQuery && (
         <SteamCoverPicker
           query={steamQuery}

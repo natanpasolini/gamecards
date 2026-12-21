@@ -1,4 +1,8 @@
-import { useRef, useState } from 'react'
+import {
+  readSteamGridDbKey,
+  storeSteamGridDbKey,
+} from './features/steamgriddb/steamGridDb'
+import { useCallback, useRef, useState } from 'react'
 import { CardForm } from './features/card-editor/components/CardForm'
 import type { CardValues } from './features/card-editor/cardDraft'
 import { UserGuide } from './features/help/UserGuide'
@@ -33,6 +37,13 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
   )
   const [pageSize, setPageSize] = useState(readPageSize)
   const [form, setForm] = useState<{ game?: LibraryGame } | null>(null)
+  const [steamGridDb, setSteamGridDb] = useState(readSteamGridDbKey)
+
+  const saveSteamGridDb = useCallback((key: string, remember: boolean) => {
+    storeSteamGridDbKey(key, remember)
+    setSteamGridDb({ key, remember })
+  }, [])
+
   const guide = useRef<HTMLDialogElement>(null)
   const settings = useRef<HTMLDialogElement>(null)
 
@@ -77,6 +88,7 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
       {form && (
         <CardForm
           game={form.game}
+          steamGridDbKey={steamGridDb.key}
           initialPresets={presets}
           close={() => setForm(null)}
           save={saveCard}
@@ -120,6 +132,8 @@ export function App({ saved }: { saved: SavedLibrary | null }) {
       <Footer />
       <SettingsPanel
         dialog={settings}
+        steamGridDb={steamGridDb}
+        saveSteamGridDb={saveSteamGridDb}
         games={games}
         presets={presets}
         pageSize={pageSize}
