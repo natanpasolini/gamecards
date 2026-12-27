@@ -3,7 +3,28 @@ import { isComplete } from './isComplete'
 import { cardCreationDate, isCardDate } from './cardDate'
 import { isGameStatus, type LibraryGame } from '../types/library'
 
-type ProgressFilters = { name?: string; status?: string; completion?: string }
+export type CardTypeFilter = 'game' | 'dlc' | 'demo' | 'earlyAccess'
+
+type ProgressFilters = {
+  name?: string
+  status?: string
+  completion?: string
+  types?: readonly CardTypeFilter[]
+}
+
+function matchesTypeFilter(
+  game: LibraryGame,
+  types: readonly CardTypeFilter[],
+) {
+  if (types.length === 0) return true
+  return types.some((type) => {
+    if (type === 'game')
+      return game.contentKind !== 'dlc' && game.contentKind !== 'demo'
+    if (type === 'dlc') return game.contentKind === 'dlc'
+    if (type === 'demo') return game.contentKind === 'demo'
+    return game.earlyAccess === true
+  })
+}
 
 function searchableTitle(value: string) {
   return value
@@ -39,7 +60,7 @@ export function getLibraryPage(
   score: string,
   page: number,
   pageSize: number,
-  { name = '', status = '', completion = '' }: ProgressFilters = {},
+  { name = '', status = '', completion = '', types = [] }: ProgressFilters = {},
 ) {
   const query = searchableTitle(name.trim())
 
@@ -52,7 +73,8 @@ export function getLibraryPage(
         (status === 'none'
           ? !isGameStatus(game.status)
           : game.status === status)) &&
-      (!completion || isComplete(game) === (completion === 'complete')),
+      (!completion || isComplete(game) === (completion === 'complete')) &&
+      matchesTypeFilter(game, types),
   )
 
   const totalPages = Math.ceil(matches.length / pageSize)

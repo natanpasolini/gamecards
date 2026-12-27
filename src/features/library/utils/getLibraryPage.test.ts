@@ -74,3 +74,46 @@ it('combines accent-insensitive name search, status and both ways to reach 100%'
     getLibraryPage([manual, legacy], '', '', 1, 6, { status: 'none' }).games,
   ).toEqual([legacy])
 })
+
+it('filters by any combination of game, DLC, demo and Early Access checkboxes', () => {
+  const baseGame = { ...game, uid: 1, title: 'Jogo Base' }
+  const earlyGame = {
+    ...game,
+    uid: 2,
+    title: 'Jogo EA',
+    earlyAccess: true,
+  }
+  const dlc = {
+    ...game,
+    uid: 3,
+    title: 'DLC',
+    contentKind: 'dlc' as const,
+  }
+  const earlyDlc = {
+    ...game,
+    uid: 4,
+    title: 'DLC EA',
+    contentKind: 'dlc' as const,
+    earlyAccess: true,
+  }
+  const demo = {
+    ...game,
+    uid: 5,
+    title: 'Demo',
+    contentKind: 'demo' as const,
+  }
+  const items = [baseGame, earlyGame, dlc, earlyDlc, demo]
+  const ids = (types: ('game' | 'dlc' | 'demo' | 'earlyAccess')[]) =>
+    getLibraryPage(items, '', '', 1, 10, { types })
+      .games.map(({ uid }) => uid)
+      .sort()
+
+  expect(ids([])).toEqual([1, 2, 3, 4, 5])
+  expect(ids(['game'])).toEqual([1, 2])
+  expect(ids(['dlc'])).toEqual([3, 4])
+  expect(ids(['demo'])).toEqual([5])
+  expect(ids(['earlyAccess'])).toEqual([2, 4])
+  expect(ids(['game', 'demo'])).toEqual([1, 2, 5])
+  expect(ids(['game', 'dlc'])).toEqual([1, 2, 3, 4])
+  expect(ids(['dlc', 'earlyAccess'])).toEqual([2, 3, 4])
+})

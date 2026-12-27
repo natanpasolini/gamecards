@@ -54,3 +54,34 @@ it('counts a removed status as unassigned and shares the completion rules with t
   expect(stats.scores).toContainEqual({ score: 'SS', count: 1 })
   expect(stats.mostPlayed.map(({ game }) => game.uid)).toEqual([2, 1])
 })
+
+it('counts base games, DLCs, demos and Early Access separately', () => {
+  const base = {
+    title: 'Card',
+    year: 2024,
+    hours: '5',
+    achievements: 0,
+    maxachievements: 0,
+    score: 'A',
+    imglink: '',
+  }
+  const games = normalizeBackup(
+    parseGameBackup(
+      JSON.stringify([
+        { ...base, uid: 1 },
+        { ...base, uid: 2, earlyAccess: true },
+        { ...base, uid: 3, contentKind: 'dlc' },
+        { ...base, uid: 4, contentKind: 'dlc', earlyAccess: true },
+        { ...base, uid: 5, contentKind: 'demo' },
+      ]),
+    ),
+  )
+  const stats = getLibraryStatistics(games)
+  expect(stats.total).toBe(5)
+  expect(stats.byType).toEqual({
+    games: 2,
+    dlcs: 2,
+    demos: 1,
+    earlyAccess: 2,
+  })
+})

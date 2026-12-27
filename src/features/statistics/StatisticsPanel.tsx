@@ -41,11 +41,17 @@ export function StatisticsPanel({
   const maxStatus = Math.max(...stats.statuses.map(({ count }) => count))
   const maxHours = stats.mostPlayed[0]?.hours ?? 0
   const summary = [
-    ['Jogos cadastrados', countFormat.format(stats.total)],
+    ['Total cadastrado', countFormat.format(stats.total)],
     ['Horas registradas', hoursFormat.format(stats.totalHours) + ' h'],
-    ['Jogos concluídos', countFormat.format(stats.completed)],
-    ['Jogos em 100%', countFormat.format(stats.complete)],
+    ['Concluídos', countFormat.format(stats.completed)],
+    ['Em 100%', countFormat.format(stats.complete)],
   ]
+  const contentTypes = [
+    ['Jogos', stats.byType.games],
+    ['DLCs', stats.byType.dlcs],
+    ['Demos', stats.byType.demos],
+    ['Early Access', stats.byType.earlyAccess],
+  ] as const
 
   return (
     <dialog
@@ -75,9 +81,22 @@ export function StatisticsPanel({
               </div>
             ))}
           </dl>
+          <section className="statistics-group">
+            <h2 className="font-silkscreen">Por tipo</h2>
+            <dl className="statistics-types">
+              {contentTypes.map(([label, count]) => (
+                <div key={label}>
+                  <dt>{label}</dt>
+                  <dd className="font-silkscreen">
+                    {countFormat.format(count)}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </section>
           <div className="statistics-details">
             <section className="statistics-group">
-              <h2 className="font-silkscreen">Jogos por status</h2>
+              <h2 className="font-silkscreen">Por status</h2>
               <ul>
                 {stats.statuses.map(({ label, count }) => (
                   <li key={label}>
@@ -111,7 +130,7 @@ export function StatisticsPanel({
             </section>
           </div>
           <section className="statistics-group">
-            <h2 className="font-silkscreen">Jogos por nota</h2>
+            <h2 className="font-silkscreen">Por nota</h2>
             <dl className="statistics-scores">
               {stats.scores.map(({ score, count }) => (
                 <div key={score} className={'score-' + score}>

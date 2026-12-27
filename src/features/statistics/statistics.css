@@ -61,31 +61,39 @@
 }
 
 .statistics-summary,
+.statistics-types,
 .statistics-details,
 .statistics-scores {
   display: grid;
   gap: 8px;
 }
 
-.statistics-summary {
+.statistics-summary,
+.statistics-types {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.statistics-summary {
   padding-bottom: 10px;
   border-bottom: 1px solid #565250;
 }
 
-.statistics-summary > div {
+.statistics-summary > div,
+.statistics-types > div {
   display: flex;
   flex-direction: column-reverse;
   padding-inline: 8px;
   border-left: 1px solid #494445;
 }
 
-.statistics-summary > div:first-child {
+.statistics-summary > div:first-child,
+.statistics-types > div:first-child {
   padding-left: 0;
   border-left: 0;
 }
 
-.statistics-summary dd {
+.statistics-summary dd,
+.statistics-types dd {
   font-size: 1.25rem;
   overflow-wrap: anywhere;
 }
@@ -162,11 +170,13 @@
     grid-template-columns: 1fr;
   }
 
-  .statistics-summary {
+  .statistics-summary,
+  .statistics-types {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .statistics-summary > div:nth-child(odd) {
+  .statistics-summary > div:nth-child(odd),
+  .statistics-types > div:nth-child(odd) {
     padding-left: 0;
     border-left: 0;
   }

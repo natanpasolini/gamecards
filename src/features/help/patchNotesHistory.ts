@@ -11,16 +11,21 @@ export const currentRelease: {
   summary: string
   changes: PatchChange[]
 } = {
-  id: '201',
+  id: '210',
   group: 'RELEASE',
-  version: '2.0.1',
+  version: '2.1.0',
   summary:
-    'Os cards ganharam indicadores visuais para os status Jogando e Abandonado.',
+    'Filtros por tipo (Jogo, DLC, Demo, EA) e distinção por tipo nas estatisticas.',
   changes: [
     {
       type: 'FEATURE',
-      label: 'Fitas de status',
-      text: 'Uma fita diagonal na capa exibe um controle verde-água para jogos em andamento e uma caveira vermelha para jogos abandonados.',
+      label: 'Filtros',
+      text: 'É possivel filtrar os cards por tipo (Jogo, DLC, Demo, EA).',
+    },
+    {
+      type: 'BUGFIX',
+      label: 'Ordem da Biblioteca',
+      text: 'Corrigido a ordem da biblioteca para seguir data dos cards ao invés da criação.',
     },
   ],
 }
@@ -34,6 +39,20 @@ type Patch = {
 }
 
 export const patchNotes: Patch[] = [
+    {
+    id: '201',
+    group: 'RELEASE',
+    version: '2.0.1',
+    summary:
+      'Os cards ganharam indicadores visuais para os status Jogando e Abandonado.',
+    changes: [
+      {
+        type: 'FEATURE',
+        label: 'Fitas de status',
+        text: 'Uma fita diagonal na capa exibe um controle verde-água para jogos em andamento e uma caveira vermelha para jogos abandonados.',
+      },
+    ],
+  },
   {
     id: '200',
     group: 'RELEASE',

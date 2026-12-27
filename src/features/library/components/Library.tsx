@@ -6,7 +6,10 @@ import {
   type LibraryActions,
   type LibraryGame,
 } from '../types/library'
-import { getLibraryPage } from '../utils/getLibraryPage'
+import {
+  getLibraryPage,
+  type CardTypeFilter,
+} from '../utils/getLibraryPage'
 import { GameCard } from './GameCard'
 import { LibraryPagination } from './LibraryPagination'
 import { NewGameCard } from './NewGameCard'
@@ -40,12 +43,27 @@ function LibraryFilter({
   )
 }
 
-const emptyFilters = {
+const contentTypeOptions: readonly (readonly [CardTypeFilter, string])[] = [
+  ['game', 'Jogos'],
+  ['dlc', 'DLCs'],
+  ['demo', 'Demos'],
+  ['earlyAccess', 'Early Access'],
+]
+
+const emptyFilters: {
+  name: string
+  year: string
+  score: string
+  status: string
+  completion: string
+  types: CardTypeFilter[]
+} = {
   name: '',
   year: '',
   score: '',
   status: '',
   completion: '',
+  types: [],
 }
 
 export function Library({
@@ -65,9 +83,9 @@ export function Library({
 }) {
   const grid = useRef<HTMLDivElement>(null)
   const [filters, setFilters] = useState(emptyFilters)
-  const { name, year, score, status, completion } = filters
+  const { name, year, score, status, completion, types } = filters
   const filtering = Boolean(
-    name.trim() || year || score || status || completion,
+    name.trim() || year || score || status || completion || types.length > 0,
   )
   const [page, setPage] = useState(1)
   const [selectionMode, setSelectionMode] = useState<CardSelectionMode>('view')
@@ -164,6 +182,26 @@ export function Library({
               }
             />
           </div>
+          <fieldset className="library-search-types">
+            <legend>Tipo</legend>
+            <div>
+              {contentTypeOptions.map(([key, label]) => (
+                <label key={key} className="library-search-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={types.includes(key)}
+                    onChange={(event) => {
+                      const nextTypes = event.target.checked
+                        ? [...types, key]
+                        : types.filter((item) => item !== key)
+                      updateFilters({ ...filters, types: nextTypes })
+                    }}
+                  />
+                  <span>{label}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
           <button
             className="library-search-clear btn gamecard-bg-basic gamecard-border-basic font-silkscreen"
             type="button"

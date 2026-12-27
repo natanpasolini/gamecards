@@ -69,7 +69,7 @@
   font-family: 'Pixelify Sans', sans-serif;
 }
 
-.toolbar-search-panel :is(input, select) {
+.toolbar-search-panel :is(input:not([type='checkbox']), select) {
   width: 100%;
   min-width: 0;
   min-height: 34px;
@@ -88,6 +88,40 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+}
+
+.library-search-types {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font-family: 'Pixelify Sans', sans-serif;
+}
+
+.library-search-types legend {
+  margin-bottom: 4px;
+}
+
+.library-search-types > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 8px;
+}
+
+.toolbar-search-panel label.library-search-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.library-search-checkbox input[type='checkbox'] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  accent-color: #8657ac;
+  cursor: pointer;
 }
 
 .library-search-clear {

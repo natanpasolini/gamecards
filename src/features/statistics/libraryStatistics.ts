@@ -15,8 +15,18 @@ export function getLibraryStatistics(games: readonly LibraryGame[]) {
   let complete = 0
   let noStatus = 0
   let noScore = 0
+  let gameCount = 0
+  let dlcCount = 0
+  let demoCount = 0
+  let earlyAccessCount = 0
 
   for (const game of games) {
+    if (game.contentKind === 'dlc') dlcCount++
+    else if (game.contentKind === 'demo') demoCount++
+    else gameCount++
+
+    if (game.earlyAccess === true) earlyAccessCount++
+
     const hours = Number(game.hours)
     if (Number.isFinite(hours) && hours > 0) {
       totalHours += hours
@@ -34,6 +44,12 @@ export function getLibraryStatistics(games: readonly LibraryGame[]) {
 
   return {
     total: games.length,
+    byType: {
+      games: gameCount,
+      dlcs: dlcCount,
+      demos: demoCount,
+      earlyAccess: earlyAccessCount,
+    },
     totalHours,
     completed: byStatus.get('completed') ?? 0,
     complete,
